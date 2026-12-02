@@ -24,7 +24,8 @@
 //   --seconds  stop after this many seconds of playback (a short test)
 //   --listen   also play the sound on this computer while recording
 //   --display-off  screen engine: Windows turns the display off once the capture runs (an OLED
-//              screen); the capture goes on. Moving the mouse turns it on again.
+//              screen). Moving the mouse turns it on again. Not for now: on 2026-11-17 the
+//              capture was disturbed while the display was off (ADR-0035).
 // The recording holds YouTube's audio and picture: keep it out of the repository (ADR-0011).
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, type WriteStream } from 'node:fs';

@@ -31,22 +31,22 @@ Check these, and tell the owner what is missing:
 One song:
 
 ```bash
-npm run record-video -- <slug> --dir "E:\sifu-videos\new" --size 3840x2160 --display-off
+npm run record-video -- <slug> --dir "E:\sifu-videos\new" --size 3840x2160
 ```
 
 - `--size 3840x2160` is a check: the script refuses a screen of another size.
-- `--display-off` has Windows turn the display off while it records (the owner's screen is an OLED). Do not suggest the monitor's power button: it may take the display away from Windows.
+- **Record with the display on.** Do not pass `--display-off` (Windows turns the display off while it records): on 2026-11-17 the capture got about 300 gaps per song for as long as the display was off, with or without the flag (ADR-0035). The owner's screen is an OLED, so say that it shows the app for the length of the batch. Do not suggest the monitor's power button either: it may take the display away from Windows.
 - `--dir` is a folder for the new files, apart from the videos they replace. Nothing is replaced until it is checked.
 - `--skip-existing` skips a song whose file is already in `--dir`.
 
-A batch: write a PowerShell script in the scratchpad that runs the command for each slug with `--skip-existing`, appends the output to `record-log.txt` in `--dir`, and stops when `LogonUI` is running (the PC is locked). Order the songs shortest first. Run it in the background; it needs no polling. After the first song's `0:30` line, check that the log says `3840×2160`.
+A batch: write a PowerShell script in the scratchpad that runs the command for each slug with `--skip-existing`, appends the output to `record-log.txt` in `--dir`, and stops when `LogonUI` is running (the PC is locked). Order the songs shortest first. Have it keep the display on: call `SetThreadExecutionState(0x80000003)` once (kernel32, through `Add-Type`), and before each song wake the display with a `mouse_event` move of one pixel and back. Run it in the background; it needs no polling. After the first song's `0:30` line, check that the log says `3840×2160`.
 
 ## Check each file
 
 From the log, per song:
 
 - `Recorded (the song ended)`: anything else in the brackets is a failure, and the file is named `(incomplete)`.
-- `Picture: N frames in X s, M gaps longer than one frame`: expect about one gap per 40 s (9 to 35 per song so far). Many more means the capture was disturbed: record the song again.
+- `Picture: N frames in X s, M gaps longer than one frame`: expect about one gap per 40 s (9 to 35 per song so far). Many more means the capture was disturbed: record the song again. About 300 in a four-minute song means the display was off.
 - `Sound moved by … ms to meet the picture`: 290 to 360 ms so far.
 
 With `ffprobe`: the picture is 3840 × 2160, and picture and sound are the same length to within 0.1 s.

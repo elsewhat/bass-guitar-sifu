@@ -44,7 +44,7 @@ Amends ADR-0032 and ADR-0033: `--engine screen` is how practice videos are recor
 - ffmpeg joins them: the picture copied as recorded, the sound moved so the beep meets the block and then 67 ms later (`MARKER_SOUND_EARLY_MS`, see Consequences), encoded as AAC 320 kbit/s. The file ends 0.1 s before the noted end, so neither the pause nor the marker is in it.
 - Without a marker (a failed or stopped recording) the picture is saved without sound as `(incomplete)`, and OBS's sound file is kept. `RECORD_JOIN="<picture>|<sound>|<ms>"` joins two such files again.
 
-**The display may be off.** `--display-off` has Windows turn the display off (`SC_MONITORPOWER`) once the capture runs, for the owner's OLED screen. Windows goes on composing and the capture is unchanged. Moving the mouse turns the display on again and does no harm.
+**The display may be off.** `--display-off` has Windows turn the display off (`SC_MONITORPOWER`) once the capture runs, for the owner's OLED screen. Moving the mouse turns the display on again. **Do not use it for now:** the batch of 2026-11-12 was recorded this way without harm, but on 2026-11-17 the capture was disturbed for as long as the display was off (see Consequences). Record with the display on.
 
 **Checks.** The script refuses to start when the PC is locked, and stops when ffmpeg gets no frames within 15 s. After each song it logs the number of frames and of gaps longer than one frame.
 
@@ -58,6 +58,11 @@ Amends ADR-0032 and ADR-0033: `--engine screen` is how practice videos are recor
 - **Results** (2026-11-12, in `E:\sifu-videos`): Go with the Flow and the 21 Motorpsycho songs, all 3840 × 2160, recorded with the display off.
   - 9 to 35 gaps longer than one frame per song, about one per 40 s: a few around Play and at the end, the rest single frames of 25 to 33 ms. A K9 Suite: 35 in 106 212 frames (29 minutes).
   - About 11 Mbit/s: 270 MB for Go with the Flow (3:09), 9.6 GB for the 21 songs.
+- **With the display off the capture was disturbed on 2026-11-17.** Not explained: the batch of 2026-11-12 was recorded with the display off and was clean.
+  - Three songs of about four minutes got 298, 317 and 332 gaps in place of about 6. The frames came at about 67 per second, some with the same time twice (ffmpeg: "non monotonically increasing dts"). The third was recorded without `--display-off`, with the display still off from an earlier run: what counts is the display, not the flag.
+  - Tests of 30 s on the same evening: 5 gaps with the display on, 81 with `--display-off`.
+  - The nine songs of that night were then recorded with the display on: 5 to 19 gaps per song. The batch script woke the display before each song with a mouse move of one pixel and held `SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED | ES_DISPLAY_REQUIRED)`, so Windows did not turn it off.
+  - The script does not check for this. A song with many more gaps than one per 40 s is recorded again.
 - **The sound's timing.** The owner takes OBS's sound-to-strip timing (ADR-0033) as right. Joined on the marker alone, the sound was 72, 69 and 60 ms early against the strip in three recordings, measured against a fresh OBS recording. `MARKER_SOUND_EARLY_MS = 67` corrects that; Go with the Flow then has the sound 10 ms late. The cause is not established, and another PC or sound device may need another value.
 - The YouTube picture is about a frame earlier against the strip than in an OBS recording (8 to 17 ms). Not corrected.
 - **YouTube player error 5** stops about one recording in ten at 0:43 to 0:45. Not explained. The file is saved as `(incomplete)`, and a batch with `--skip-existing` run again records only those songs.

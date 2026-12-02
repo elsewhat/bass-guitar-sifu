@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "With Care From Someone"
+artist: Motorpsycho
+source: { file: "Motorpsycho-With Care From Someone-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (finger)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: CgdqlXCWWsE
+    songsterr: { songId: 7900529, revisionId: 10308371 }
+    sync: [
+      { bar: 1, ms: 180 }, { bar: 2, ms: 2110 }, { bar: 3, ms: 3980 }, { bar: 4, ms: 5870 }, { bar: 5, ms: 7740 },
+      { bar: 6, ms: 9640 }, { bar: 7, ms: 11540 }, { bar: 8, ms: 13470 }, { bar: 9, ms: 15370 }, { bar: 10, ms: 17280 },
+      { bar: 11, ms: 19180 }, { bar: 12, ms: 21110 }, { bar: 13, ms: 22980 }, { bar: 14, ms: 24880 }, { bar: 15, ms: 26780 },
+      { bar: 16, ms: 28710 }, { bar: 17, ms: 30650 }, { bar: 18, ms: 32560 }, { bar: 19, ms: 34480 }, { bar: 20, ms: 36380 },
+      { bar: 21, ms: 38280 }, { bar: 22, ms: 40190 }, { bar: 23, ms: 42120 }, { bar: 24, ms: 44050 }, { bar: 25, ms: 45950 },
+      { bar: 26, ms: 47890 }, { bar: 27, ms: 49820 }, { bar: 28, ms: 51750 }, { bar: 29, ms: 53650 }, { bar: 30, ms: 55580 },
+      { bar: 31, ms: 57490 }, { bar: 32, ms: 59460 }, { bar: 33, ms: 61360 }, { bar: 34, ms: 63270 }, { bar: 35, ms: 65200 },
+      { bar: 36, ms: 67100 }, { bar: 37, ms: 69030 }, { bar: 38, ms: 70970 }, { bar: 39, ms: 72900 }, { bar: 40, ms: 74800 },
+      { bar: 41, ms: 76730 }, { bar: 42, ms: 78660 }, { bar: 43, ms: 80600 }, { bar: 44, ms: 82530 }, { bar: 45, ms: 84460 },
+      { bar: 46, ms: 86400 }, { bar: 47, ms: 88340 }, { bar: 48, ms: 90270 }, { bar: 49, ms: 92200 }, { bar: 50, ms: 94130 },
+      { bar: 51, ms: 96070 }, { bar: 52, ms: 97970 }, { bar: 53, ms: 99900 }, { bar: 54, ms: 101840 }, { bar: 55, ms: 103770 },
+      { bar: 56, ms: 105700 }, { bar: 57, ms: 107640 }, { bar: 58, ms: 109570 }, { bar: 59, ms: 111500 }, { bar: 60, ms: 113440 },
+      { bar: 61, ms: 115380 }, { bar: 62, ms: 117310 }, { bar: 63, ms: 119240 }, { bar: 64, ms: 121170 }, { bar: 65, ms: 123110 },
+      { bar: 66, ms: 125040 }, { bar: 67, ms: 126980 }, { bar: 68, ms: 128910 }, { bar: 69, ms: 130840 }, { bar: 70, ms: 132770 },
+      { bar: 71, ms: 134710 }, { bar: 72, ms: 136640 }, { bar: 73, ms: 138610 }, { bar: 74, ms: 140520 }, { bar: 75, ms: 142450 },
+      { bar: 76, ms: 144390 }, { bar: 77, ms: 146320 }, { bar: 78, ms: 148260 }, { bar: 79, ms: 150220 }, { bar: 80, ms: 152150 },
+      { bar: 81, ms: 154120 }, { bar: 82, ms: 156050 }, { bar: 83, ms: 158020 }, { bar: 84, ms: 159950 }, { bar: 85, ms: 161880 },
+      { bar: 86, ms: 163820 }, { bar: 87, ms: 165750 }, { bar: 88, ms: 167720 }, { bar: 89, ms: 169660 }, { bar: 90, ms: 171620 },
+      { bar: 91, ms: 173560 }, { bar: 92, ms: 175520 }, { bar: 93, ms: 177460 }, { bar: 94, ms: 179390 }, { bar: 95, ms: 181360 },
+      { bar: 96, ms: 183290 }, { bar: 97, ms: 185290 }, { bar: 98, ms: 187260 }, { bar: 99, ms: 189220 }, { bar: 100, ms: 191160 },
+      { bar: 101, ms: 193060 }, { bar: 102, ms: 194970 }, { bar: 103, ms: 196900 }, { bar: 104, ms: 198830 }, { bar: 105, ms: 200770 },
+      { bar: 106, ms: 202710 }, { bar: 107, ms: 204630 }, { bar: 108, ms: 206540 }, { bar: 109, ms: 208470 }, { bar: 110, ms: 210430 },
+      { bar: 111, ms: 212370 }, { bar: 112, ms: 214330 }, { bar: 113, ms: 216270 },
+      ]
+cover: { album: "The Tussler (Original Motion Picture Soundtrack)", itunesId: 1746688740 }
+chunks:
+  - { name: Intro a, bars: [1, 4] }
+  - { name: Intro b, bars: [5, 8] }
+  - { name: Verse 1 a, bars: [9, 12] }
+  - { name: Verse 1 b, bars: [13, 16] }
+  - { name: Verse 2 a, bars: [17, 20] }
+  - { name: Verse 2 b, bars: [21, 24] }
+  - { name: Chorus 1 a, bars: [25, 28] }
+  - { name: Chorus 1 b, bars: [29, 32] }
+  - { name: Chorus 1 c, bars: [33, 36] }
+  - { name: Verse 3 a, bars: [37, 40] }
+  - { name: Verse 3 b, bars: [41, 44] }
+  - { name: Verse 4 a, bars: [45, 48] }
+  - { name: Verse 4 b, bars: [49, 52] }
+  - { name: Chorus 2 a, bars: [53, 56] }
+  - { name: Chorus 2 b, bars: [57, 60] }
+  - { name: Chorus 2 c, bars: [61, 64] }
+  - { name: Verse 5 a, bars: [65, 68] }
+  - { name: Verse 5 b, bars: [69, 72] }
+  - { name: Verse 6 a, bars: [73, 76] }
+  - { name: Verse 6 b, bars: [77, 80] }
+  - { name: Chorus 3 a, bars: [81, 84] }
+  - { name: Chorus 3 b, bars: [85, 88] }
+  - { name: Chorus 3 c, bars: [89, 92] }
+  - { name: Link, bars: [93, 96] }
+  - { name: Chorus 4 a, bars: [97, 100] }
+  - { name: Chorus 4 b, bars: [101, 104] }
+  - { name: Chorus 4 c, bars: [105, 108] }
+  - { name: Ending, bars: [109, 112] }
+fingeringOverrides: []
+notes: >-
+  Standard tuning, 125 BPM, 4/4, 113 bars (3:37). Tacet: 113. Mostly quarter notes, root and fifth.
+  The tab is the owner's unpublished Songsterr tab (song 7900529, revision 10308371); its track
+  names are those of Songsterr's AI-generated tabs, so treat it as one: Songsterr's points for such
+  tabs can sit a quarter or an eighth note late (ADR-0029), check the tab ring against the bass by
+  ear. The tab is not public, so its meta could not be read; the video list was read from Songsterr
+  in a browser and a temporary preload answered fetch-video's Songsterr requests with it (the API
+  refuses scripts), so the alignment and --write are the script's own. Video: "With Care From
+  Someone (Bonus Track)" by Motorpsycho - Topic (CgdqlXCWWsE), the tab's default and the one the
+  owner named; 113 anchors for 113 bars, bar 1 at 0:00.18, at most 1.05 s from the tempo map (the
+  last bar). Topic uploads are sometimes blocked in Norway. The cover is The Tussler, whose expanded
+  edition has the song as a bonus track; that is the only release iTunes lists with it. No section
+  markers; names follow the bass. Verse (8 bars): F, E, E♭, B♭, then C♯, B♭, C, C. Chorus (12 bars):
+  F, E♭, B♭, F twice, then G, C, B♭, F. Verse 5 and 6 (65–80) are named for their chords; they may
+  be a solo. Link (93–96) is half a verse ending on D–E. Lyrics are synced from the file's Vocals
+  track; its text has no line breaks, so lines are cut by timing, and the words sit in the wrong
+  bars in places.

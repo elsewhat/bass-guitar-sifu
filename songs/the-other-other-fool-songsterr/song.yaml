@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "The Other Other Fool (Songsterr tab)"
+artist: Motorpsycho
+source: { file: "Motorpsycho-The Other Other Fool (Live)-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (finger)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: IHORZUZdTpQ
+    songsterr: { songId: 7900516, revisionId: 10308358 }
+    sync: [
+      { bar: 1, ms: 14110 }, { bar: 2, ms: 15810 }, { bar: 3, ms: 17570 }, { bar: 4, ms: 19310 }, { bar: 5, ms: 21110 },
+      { bar: 6, ms: 22840 }, { bar: 7, ms: 24570 }, { bar: 8, ms: 26270 }, { bar: 9, ms: 28070 }, { bar: 10, ms: 29850 },
+      { bar: 11, ms: 31610 }, { bar: 12, ms: 33380 }, { bar: 13, ms: 35110 }, { bar: 14, ms: 36880 }, { bar: 15, ms: 38610 },
+      { bar: 16, ms: 40380 }, { bar: 17, ms: 42180 }, { bar: 18, ms: 43910 }, { bar: 19, ms: 45680 }, { bar: 20, ms: 47510 },
+      { bar: 21, ms: 49310 }, { bar: 22, ms: 51080 }, { bar: 23, ms: 52910 }, { bar: 24, ms: 54710 }, { bar: 25, ms: 56510 },
+      { bar: 26, ms: 58320 }, { bar: 27, ms: 60120 }, { bar: 28, ms: 61920 }, { bar: 29, ms: 63750 }, { bar: 30, ms: 65550 },
+      { bar: 31, ms: 67380 }, { bar: 32, ms: 69150 }, { bar: 33, ms: 70960 }, { bar: 34, ms: 72750 }, { bar: 35, ms: 74620 },
+      { bar: 36, ms: 76380 }, { bar: 37, ms: 78180 }, { bar: 38, ms: 79980 }, { bar: 39, ms: 81750 }, { bar: 40, ms: 83550 },
+      { bar: 41, ms: 85350 }, { bar: 42, ms: 87160 }, { bar: 43, ms: 88960 }, { bar: 44, ms: 90760 }, { bar: 45, ms: 92520 },
+      { bar: 46, ms: 94360 }, { bar: 47, ms: 96120 }, { bar: 48, ms: 97930 }, { bar: 49, ms: 99720 }, { bar: 50, ms: 101520 },
+      { bar: 51, ms: 103320 }, { bar: 52, ms: 105090 }, { bar: 53, ms: 106920 }, { bar: 54, ms: 108720 }, { bar: 55, ms: 110530 },
+      { bar: 56, ms: 112360 }, { bar: 57, ms: 114160 }, { bar: 58, ms: 115930 }, { bar: 59, ms: 117730 }, { bar: 60, ms: 119520 },
+      { bar: 61, ms: 120430 }, { bar: 62, ms: 122210 }, { bar: 63, ms: 124000 }, { bar: 64, ms: 125800 }, { bar: 65, ms: 127570 },
+      { bar: 66, ms: 129370 }, { bar: 67, ms: 131200 }, { bar: 68, ms: 133000 }, { bar: 69, ms: 134780 }, { bar: 70, ms: 136570 },
+      { bar: 71, ms: 138370 }, { bar: 72, ms: 140170 }, { bar: 73, ms: 141970 }, { bar: 74, ms: 143780 }, { bar: 75, ms: 145550 },
+      { bar: 76, ms: 147350 }, { bar: 77, ms: 149140 }, { bar: 78, ms: 150950 }, { bar: 79, ms: 152740 }, { bar: 80, ms: 154510 },
+      { bar: 81, ms: 156280 }, { bar: 82, ms: 158080 }, { bar: 83, ms: 159840 }, { bar: 84, ms: 161620 }, { bar: 85, ms: 163410 },
+      { bar: 86, ms: 165180 }, { bar: 87, ms: 166980 }, { bar: 88, ms: 168750 }, { bar: 89, ms: 170540 }, { bar: 90, ms: 172350 },
+      { bar: 91, ms: 174150 }, { bar: 92, ms: 175950 }, { bar: 93, ms: 177720 }, { bar: 94, ms: 179480 }, { bar: 95, ms: 181280 },
+      { bar: 96, ms: 183020 }, { bar: 97, ms: 184750 }, { bar: 98, ms: 186480 }, { bar: 99, ms: 188250 }, { bar: 100, ms: 189980 },
+      { bar: 101, ms: 191720 }, { bar: 102, ms: 193480 }, { bar: 103, ms: 195250 }, { bar: 104, ms: 196980 }, { bar: 105, ms: 198780 },
+      { bar: 106, ms: 200550 }, { bar: 107, ms: 202320 }, { bar: 108, ms: 204120 }, { bar: 109, ms: 205890 }, { bar: 110, ms: 207660 },
+      { bar: 111, ms: 209440 }, { bar: 112, ms: 211190 }, { bar: 113, ms: 212950 }, { bar: 114, ms: 214720 }, { bar: 115, ms: 216490 },
+      { bar: 116, ms: 218220 }, { bar: 117, ms: 219990 }, { bar: 118, ms: 221790 }, { bar: 119, ms: 223550 }, { bar: 120, ms: 225290 },
+      { bar: 121, ms: 226990 }, { bar: 122, ms: 228740 }, { bar: 123, ms: 230500 }, { bar: 124, ms: 232230 }, { bar: 125, ms: 234030 },
+      { bar: 126, ms: 235760 }, { bar: 127, ms: 237530 }, { bar: 128, ms: 239260 }, { bar: 129, ms: 241030 }, { bar: 130, ms: 242800 },
+      { bar: 131, ms: 244530 }, { bar: 132, ms: 246300 }, { bar: 133, ms: 248030 }, { bar: 134, ms: 249830 }, { bar: 135, ms: 251560 },
+      { bar: 136, ms: 253300 }, { bar: 137, ms: 255030 }, { bar: 138, ms: 256800 }, { bar: 139, ms: 258570 }, { bar: 140, ms: 260300 },
+      { bar: 141, ms: 262070 }, { bar: 142, ms: 263840 }, { bar: 143, ms: 265610 }, { bar: 144, ms: 267370 }, { bar: 145, ms: 269170 },
+      { bar: 146, ms: 270970 }, { bar: 147, ms: 272770 }, { bar: 148, ms: 274570 }, { bar: 149, ms: 276340 }, { bar: 150, ms: 278140 },
+      { bar: 151, ms: 279900 }, { bar: 152, ms: 281640 }, { bar: 153, ms: 283400 }, { bar: 154, ms: 285170 }, { bar: 155, ms: 286940 },
+      { bar: 156, ms: 288710 }, { bar: 157, ms: 290510 }, { bar: 158, ms: 292270 }, { bar: 159, ms: 294040 }, { bar: 160, ms: 295810 },
+      { bar: 161, ms: 297510 }, { bar: 162, ms: 299270 }, { bar: 163, ms: 301040 }, { bar: 164, ms: 302810 }, { bar: 165, ms: 304580 },
+      { bar: 166, ms: 306370 }, { bar: 167, ms: 308110 }, { bar: 168, ms: 309880 }, { bar: 169, ms: 311670 }, { bar: 170, ms: 313480 },
+      { bar: 171, ms: 315280 }, { bar: 172, ms: 317080 }, { bar: 173, ms: 318810 }, { bar: 174, ms: 320610 }, { bar: 175, ms: 322380 },
+      { bar: 176, ms: 324110 }, { bar: 177, ms: 325850 }, { bar: 178, ms: 327580 }, { bar: 179, ms: 329340 }, { bar: 180, ms: 331080 },
+      { bar: 181, ms: 332840 }, { bar: 182, ms: 334610 }, { bar: 183, ms: 336380 }, { bar: 184, ms: 338140 }, { bar: 185, ms: 339880 },
+      { bar: 186, ms: 341650 }, { bar: 187, ms: 343420 }, { bar: 188, ms: 345160 }, { bar: 189, ms: 346920 }, { bar: 190, ms: 348690 },
+      { bar: 191, ms: 350420 }, { bar: 192, ms: 352190 }, { bar: 193, ms: 353920 }, { bar: 194, ms: 355690 }, { bar: 195, ms: 357420 },
+      { bar: 196, ms: 359150 }, { bar: 197, ms: 360890 }, { bar: 198, ms: 362650 }, { bar: 199, ms: 364360 }, { bar: 200, ms: 366090 },
+      { bar: 201, ms: 367820 }, { bar: 202, ms: 369530 }, { bar: 203, ms: 371290 }, { bar: 204, ms: 373000 }, { bar: 205, ms: 374710 },
+      { bar: 206, ms: 376460 }, { bar: 207, ms: 378190 }, { bar: 208, ms: 379930 }, { bar: 209, ms: 381630 }, { bar: 210, ms: 383360 },
+      { bar: 211, ms: 385090 }, { bar: 212, ms: 386830 }, { bar: 213, ms: 388590 }, { bar: 214, ms: 390360 }, { bar: 215, ms: 392130 },
+      { bar: 216, ms: 393860 }, { bar: 217, ms: 395590 }, { bar: 218, ms: 397270 }, { bar: 219, ms: 399000 }, { bar: 220, ms: 400700 },
+      { bar: 221, ms: 402430 }, { bar: 222, ms: 404130 }, { bar: 223, ms: 405900 }, { bar: 224, ms: 407600 }, { bar: 225, ms: 409340 },
+      { bar: 226, ms: 411100 }, { bar: 227, ms: 412860 }, { bar: 228, ms: 414600 }, { bar: 229, ms: 416360 }, { bar: 230, ms: 418130 },
+      { bar: 231, ms: 419860 }, { bar: 232, ms: 421570 }, { bar: 233, ms: 423300 }, { bar: 234, ms: 425010 }, { bar: 235, ms: 426770 },
+      { bar: 236, ms: 428480 }, { bar: 237, ms: 430240 }, { bar: 238, ms: 432010 }, { bar: 239, ms: 433780 }, { bar: 240, ms: 435540 },
+      { bar: 241, ms: 437240 }, { bar: 242, ms: 439010 }, { bar: 243, ms: 440740 }, { bar: 244, ms: 442480 }, { bar: 245, ms: 444240 },
+      { bar: 246, ms: 446010 }, { bar: 247, ms: 447770 }, { bar: 248, ms: 449510 }, { bar: 249, ms: 451270 }, { bar: 250, ms: 453030 },
+      { bar: 251, ms: 454810 }, { bar: 252, ms: 456580 }, { bar: 253, ms: 458380 }, { bar: 254, ms: 460140 }, { bar: 255, ms: 461880 },
+      { bar: 256, ms: 463610 }, { bar: 257, ms: 465310 }, { bar: 258, ms: 467050 }, { bar: 259, ms: 468780 }, { bar: 260, ms: 470540 },
+      { bar: 261, ms: 472310 }, { bar: 262, ms: 474040 }, { bar: 263, ms: 475780 }, { bar: 264, ms: 477510 }, { bar: 265, ms: 479240 },
+      { bar: 266, ms: 481010 }, { bar: 267, ms: 482750 }, { bar: 268, ms: 484480 }, { bar: 269, ms: 486210 }, { bar: 270, ms: 487980 },
+      { bar: 271, ms: 489750 }, { bar: 272, ms: 491510 }, { bar: 273, ms: 493250 }, { bar: 274, ms: 495010 }, { bar: 275, ms: 496750 },
+      { bar: 276, ms: 498510 }, { bar: 277, ms: 500250 }, { bar: 278, ms: 502020 }, { bar: 279, ms: 503780 }, { bar: 280, ms: 505550 },
+      { bar: 281, ms: 507280 }, { bar: 282, ms: 509060 }, { bar: 283, ms: 510820 }, { bar: 284, ms: 512590 }, { bar: 285, ms: 514320 },
+      { bar: 286, ms: 516060 }, { bar: 287, ms: 517820 }, { bar: 288, ms: 519590 }, { bar: 289, ms: 521390 }, { bar: 290, ms: 523160 },
+      { bar: 291, ms: 524920 }, { bar: 292, ms: 526690 }, { bar: 293, ms: 528450 }, { bar: 294, ms: 530190 }, { bar: 295, ms: 531990 },
+      { bar: 296, ms: 533720 }, { bar: 297, ms: 535490 }, { bar: 298, ms: 537260 }, { bar: 299, ms: 539000 }, { bar: 300, ms: 540800 },
+      { bar: 301, ms: 542600 }, { bar: 302, ms: 544330 }, { bar: 303, ms: 546100 }, { bar: 304, ms: 547860 }, { bar: 305, ms: 549600 },
+      { bar: 306, ms: 551370 }, { bar: 307, ms: 553120 }, { bar: 308, ms: 554930 }, { bar: 309, ms: 556670 }, { bar: 310, ms: 558470 },
+      { bar: 311, ms: 560230 }, { bar: 312, ms: 561970 }, { bar: 313, ms: 563730 }, { bar: 314, ms: 565480 }, { bar: 315, ms: 567240 },
+      { bar: 316, ms: 569000 }, { bar: 317, ms: 570700 }, { bar: 318, ms: 572470 }, { bar: 319, ms: 574240 }, { bar: 320, ms: 576000 },
+      { bar: 321, ms: 577770 }, { bar: 322, ms: 579540 }, { bar: 323, ms: 581300 }, { bar: 324, ms: 583070 }, { bar: 325, ms: 584840 },
+      { bar: 326, ms: 586570 }, { bar: 327, ms: 588310 }, { bar: 328, ms: 590080 }, { bar: 329, ms: 591840 }, { bar: 330, ms: 593550 },
+      { bar: 331, ms: 595280 }, { bar: 332, ms: 597010 }, { bar: 333, ms: 598720 }, { bar: 334, ms: 600450 }, { bar: 335, ms: 602180 },
+      { bar: 336, ms: 603980 }, { bar: 337, ms: 605680 }, { bar: 338, ms: 607420 }, { bar: 339, ms: 609210 }, { bar: 340, ms: 610920 },
+      { bar: 341, ms: 612650 }, { bar: 342, ms: 614350 }, { bar: 343, ms: 616060 },
+      ]
+cover: { album: "Roadwork Vol. 1: Heavy Metall iz a Poze, Hardt Rock iz a Laifschteil", itunesId: 1701790321 }
+chunks:
+  - { name: Intro hits, bars: [11, 15] }
+  - { name: Riff A a, bars: [24, 30] }
+  - { name: Riff A b, bars: [31, 35] }
+  - { name: Riff A c, bars: [36, 40] }
+  - { name: Riff A d, bars: [41, 45] }
+  - { name: Riff A e, bars: [46, 50] }
+  - { name: Riff A f, bars: [51, 56] }
+  - { name: Main riff a, bars: [57, 60] }
+  - { name: Main riff b, bars: [61, 64] }
+  - { name: Verse 1 a, bars: [65, 68] }
+  - { name: Verse 1 b, bars: [69, 72] }
+  - { name: E pedal, bars: [73, 76] }
+  - { name: Chorus 1 a, bars: [77, 81] }
+  - { name: Chorus 1 b, bars: [82, 86] }
+  - { name: Chorus 1 c, bars: [87, 91] }
+  - { name: Chorus 1 d, bars: [92, 96] }
+  - { name: Break 1 a, bars: [97, 100] }
+  - { name: Break 1 b, bars: [101, 104] }
+  - { name: D–E riff, bars: [105, 111] }
+  - { name: Verse 2 a, bars: [112, 115] }
+  - { name: Verse 2 b, bars: [116, 120] }
+  - { name: Break 2 a, bars: [121, 124] }
+  - { name: Break 2 b, bars: [125, 128] }
+  - { name: Break 2 c, bars: [129, 132] }
+  - { name: Break 2 d, bars: [133, 136] }
+  - { name: Jam 1 a, bars: [137, 140] }
+  - { name: Jam 1 b, bars: [141, 144] }
+  - { name: Jam 1 c, bars: [145, 148] }
+  - { name: Jam 1 d, bars: [149, 151] }
+  - { name: E pedal, bars: [152, 156] }
+  - { name: Jam 2 a, bars: [157, 160] }
+  - { name: Jam 2 b, bars: [161, 164] }
+  - { name: Jam 2 c, bars: [165, 168] }
+  - { name: Jam 2 d, bars: [169, 172] }
+  - { name: Jam 2 e, bars: [173, 176] }
+  - { name: Verse 3 a, bars: [177, 180] }
+  - { name: Verse 3 b, bars: [181, 186] }
+  - { name: Chorus 2 a, bars: [187, 190] }
+  - { name: Chorus 2 b, bars: [191, 194] }
+  - { name: Chorus 2 c, bars: [195, 198] }
+  - { name: Chorus 2 d, bars: [199, 202] }
+  - { name: Chorus 2 e, bars: [203, 206] }
+  - { name: Chorus 2 f, bars: [207, 212] }
+  - { name: Stops, bars: [213, 216] }
+  - { name: Break 3 a, bars: [217, 220] }
+  - { name: Break 3 b, bars: [221, 224] }
+  - { name: Chorus 3 a, bars: [225, 231] }
+  - { name: Chorus 3 b, bars: [232, 236] }
+  - { name: E pedal, bars: [237, 241] }
+  - { name: Jam 3 a, bars: [242, 246] }
+  - { name: Jam 3 b, bars: [247, 250] }
+  - { name: Jam 3 c, bars: [251, 256] }
+  - { name: E pedal, bars: [257, 262] }
+  - { name: Jam 4 a, bars: [263, 266] }
+  - { name: Jam 4 b, bars: [267, 270] }
+  - { name: Jam 4 c, bars: [271, 274] }
+  - { name: Jam 4 d, bars: [275, 278] }
+  - { name: Jam 4 e, bars: [279, 281] }
+  - { name: Hit, bars: [297, 297] }
+  - { name: Coda, bars: [307, 317] }
+fingeringOverrides: []
+notes: >-
+  A copy of The Other Other Fool for comparing (ADR-0029): this one is a Songsterr tab,
+  songs/the-other-other-fool is the bass transcribed from the same recording by analysis (ADR-0030).
+  Both play the same video. The owner removes the copy that is not kept. Standard tuning, 140 BPM,
+  4/4 with bar 60 in 2/4, 343 bars (9:47 by the tempo map; the recording is 3 % slower, about
+  10:16). Tacet: 1–10, 16–23, 282–296, 298–306, 308, 310, 318–343. 14 dead notes. The tab is the
+  owner's unpublished Songsterr tab (song 7900516, revision 10308358); its track names are those of
+  Songsterr's AI-generated tabs, so treat it as one: Songsterr's points for such tabs can sit a
+  quarter or an eighth note late (ADR-0029), check the tab ring against the bass by ear. The tab is
+  not public, so its meta could not be read; the video list was read from Songsterr in a browser and
+  a temporary preload answered fetch-video's Songsterr requests with it (the API refuses scripts),
+  so the alignment and --write are the script's own. Video: "The Other Other Fool (Live)" by
+  Motorpsycho - Topic (IHORZUZdTpQ), Roadwork Vol. 1, track 1; the tab's default and the one the
+  owner named. 343 anchors for 343 bars, bar 1 at 0:14.11; the recording runs at ×1.032 of the
+  score's bar lengths and ends 16.5 s after the tempo map, which the anchors take up. Topic uploads
+  are sometimes blocked in Norway. No section markers; names follow the bass. Riff A (24–56): F♯–E
+  in eighths. Main riff: E–F♯–E. Chorus: the same figure from E, D and G. Break: E with G–F♯, then
+  F♯–C♯. Jam 1–4 are improvised and differ bar by bar. Hit (297) is a single bar between rests, and
+  Coda (307–317) has single D–E bars with the rest bars 308 and 310 inside. Lyrics are synced from
+  the file's Vocals track; its text has no line breaks, so lines are cut by timing, and the words
+  sit in the wrong bars in places.

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "Custer's Last Stand (One More Daemon)"
+artist: Motorpsycho
+source: { file: "Motorpsycho-Custer's Last Stand (One More Daemon)-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (pick)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: "_kUcMcoe7FQ"
+    songsterr: { songId: 7900603, revisionId: 10308464 }
+    sync: [
+      { bar: 1, ms: 570 }, { bar: 2, ms: 2140 }, { bar: 3, ms: 3710 }, { bar: 4, ms: 5270 }, { bar: 5, ms: 6840 },
+      { bar: 6, ms: 8440 }, { bar: 7, ms: 10010 }, { bar: 8, ms: 11570 }, { bar: 9, ms: 13110 }, { bar: 10, ms: 14710 },
+      { bar: 11, ms: 16270 }, { bar: 12, ms: 17840 }, { bar: 13, ms: 19410 }, { bar: 14, ms: 20940 }, { bar: 15, ms: 22510 },
+      { bar: 16, ms: 24070 }, { bar: 17, ms: 25640 }, { bar: 18, ms: 27210 }, { bar: 19, ms: 28780 }, { bar: 20, ms: 30390 },
+      { bar: 21, ms: 31990 }, { bar: 22, ms: 33550 }, { bar: 23, ms: 35090 }, { bar: 24, ms: 36650 }, { bar: 25, ms: 38220 },
+      { bar: 26, ms: 39820 }, { bar: 27, ms: 41390 }, { bar: 28, ms: 42950 }, { bar: 29, ms: 44490 }, { bar: 30, ms: 46090 },
+      { bar: 31, ms: 47650 }, { bar: 32, ms: 49220 }, { bar: 33, ms: 50790 }, { bar: 34, ms: 52350 }, { bar: 35, ms: 53920 },
+      { bar: 36, ms: 55490 }, { bar: 37, ms: 57050 }, { bar: 38, ms: 58660 }, { bar: 39, ms: 60230 }, { bar: 40, ms: 61790 },
+      { bar: 41, ms: 63360 }, { bar: 42, ms: 64920 }, { bar: 43, ms: 66490 }, { bar: 44, ms: 68060 }, { bar: 45, ms: 69630 },
+      { bar: 46, ms: 71220 }, { bar: 47, ms: 72760 }, { bar: 48, ms: 74320 }, { bar: 49, ms: 75900 }, { bar: 50, ms: 77490 },
+      { bar: 51, ms: 79060 }, { bar: 52, ms: 80620 }, { bar: 53, ms: 82160 }, { bar: 54, ms: 83760 }, { bar: 55, ms: 85320 },
+      { bar: 56, ms: 86930 }, { bar: 57, ms: 88460 }, { bar: 58, ms: 90030 }, { bar: 59, ms: 91600 }, { bar: 60, ms: 93160 },
+      { bar: 61, ms: 94730 }, { bar: 62, ms: 96290 }, { bar: 63, ms: 97860 }, { bar: 64, ms: 99430 }, { bar: 65, ms: 100990 },
+      { bar: 66, ms: 102590 }, { bar: 67, ms: 104160 }, { bar: 68, ms: 105730 }, { bar: 69, ms: 107270 }, { bar: 70, ms: 108860 },
+      { bar: 71, ms: 110430 }, { bar: 72, ms: 111990 }, { bar: 73, ms: 113560 }, { bar: 74, ms: 115100 }, { bar: 75, ms: 116670 },
+      { bar: 76, ms: 118270 }, { bar: 77, ms: 119800 }, { bar: 78, ms: 121370 }, { bar: 79, ms: 122940 }, { bar: 80, ms: 124500 },
+      { bar: 81, ms: 126070 }, { bar: 82, ms: 127670 }, { bar: 83, ms: 129230 }, { bar: 84, ms: 130770 }, { bar: 85, ms: 132330 },
+      { bar: 86, ms: 133900 }, { bar: 87, ms: 135470 }, { bar: 88, ms: 137070 }, { bar: 89, ms: 138630 }, { bar: 90, ms: 140200 },
+      { bar: 91, ms: 141730 }, { bar: 92, ms: 143340 }, { bar: 93, ms: 144900 }, { bar: 94, ms: 146470 }, { bar: 95, ms: 148040 },
+      { bar: 96, ms: 149600 }, { bar: 97, ms: 151170 }, { bar: 98, ms: 152740 }, { bar: 99, ms: 154300 }, { bar: 100, ms: 155870 },
+      { bar: 101, ms: 157440 }, { bar: 102, ms: 159000 }, { bar: 103, ms: 160570 }, { bar: 104, ms: 162140 }, { bar: 105, ms: 163700 },
+      { bar: 106, ms: 165270 }, { bar: 107, ms: 166840 }, { bar: 108, ms: 168440 }, { bar: 109, ms: 169980 }, { bar: 110, ms: 171550 },
+      { bar: 111, ms: 173120 }, { bar: 112, ms: 174690 }, { bar: 113, ms: 176250 }, { bar: 114, ms: 177820 }, { bar: 115, ms: 179390 },
+      { bar: 116, ms: 180990 }, { bar: 117, ms: 182520 }, { bar: 118, ms: 184090 }, { bar: 119, ms: 185650 }, { bar: 120, ms: 187220 },
+      { bar: 121, ms: 188790 }, { bar: 122, ms: 190350 }, { bar: 123, ms: 191930 }, { bar: 124, ms: 193520 }, { bar: 125, ms: 195090 },
+      { bar: 126, ms: 196630 }, { bar: 127, ms: 198190 }, { bar: 128, ms: 199800 }, { bar: 129, ms: 201370 }, { bar: 130, ms: 202930 },
+      { bar: 131, ms: 204500 }, { bar: 132, ms: 206060 }, { bar: 133, ms: 207600 }, { bar: 134, ms: 209200 }, { bar: 135, ms: 210730 },
+      { bar: 136, ms: 212330 }, { bar: 137, ms: 213900 }, { bar: 138, ms: 215460 }, { bar: 139, ms: 217030 }, { bar: 140, ms: 218600 },
+      { bar: 141, ms: 220160 }, { bar: 142, ms: 221730 }, { bar: 143, ms: 223300 }, { bar: 144, ms: 224900 }, { bar: 145, ms: 226430 },
+      { bar: 146, ms: 228000 }, { bar: 147, ms: 229540 }, { bar: 148, ms: 231140 }, { bar: 149, ms: 232700 }, { bar: 150, ms: 234240 },
+      { bar: 151, ms: 235800 }, { bar: 152, ms: 237400 }, { bar: 153, ms: 238970 }, { bar: 154, ms: 240570 },
+      ]
+cover: { album: "It's a Love Cult", itunesId: 538456244 }
+chunks:
+  - { name: Build a, bars: [1, 2] }
+  - { name: Build a ×2, bars: [3, 6] }
+  - { name: Build b, bars: [7, 8] }
+  - { name: Build b ×2, bars: [9, 12] }
+  - { name: Build c, bars: [13, 14] }
+  - { name: Build c ×2, bars: [15, 18] }
+  - { name: Build d, bars: [19, 20] }
+  - { name: Build d ×2, bars: [21, 24] }
+  - { name: Verse 1 a, bars: [25, 28] }
+  - { name: Verse 1 b, bars: [29, 32] }
+  - { name: Verse 1 c, bars: [33, 36] }
+  - { name: Turnaround, bars: [37, 42] }
+  - { name: Riff, bars: [43, 44] }
+  - { name: Riff ×2, bars: [45, 48] }
+  - { name: Verse 2 a, bars: [49, 52] }
+  - { name: Verse 2 b, bars: [53, 56] }
+  - { name: Verse 2 c, bars: [57, 60] }
+  - { name: Descent, bars: [61, 64] }
+  - { name: Riff ×8, bars: [65, 80] }
+  - { name: Bridge a, bars: [81, 84] }
+  - { name: Bridge b, bars: [85, 90] }
+  - { name: Verse 3 a, bars: [91, 94] }
+  - { name: Verse 3 b, bars: [95, 98] }
+  - { name: Verse 3 c, bars: [99, 102] }
+  - { name: Verse 3 d, bars: [103, 106] }
+  - { name: G break, bars: [107, 110] }
+  - { name: Riff return, bars: [119, 120] }
+  - { name: Riff ×8, bars: [121, 136] }
+  - { name: Riff ×7, bars: [137, 150] }
+  - { name: Ending, bars: [151, 153] }
+fingeringOverrides: []
+notes: >-
+  Standard tuning, 153 BPM, 4/4, 154 bars (4:02). Tacet: 111–118 and 154. The tab is the owner's
+  unpublished Songsterr tab (song 7900603, revision 10308464); its track names are those of
+  Songsterr's AI-generated tabs, so treat it as one: Songsterr's points for such tabs can sit a
+  quarter or an eighth note late (ADR-0029), check the tab ring against the bass by ear. The tab is
+  not public, so its meta could not be read; the video list was read from Songsterr in a browser and
+  a temporary preload answered fetch-video's Songsterr requests with it (the API refuses scripts),
+  so the alignment and --write are the script's own. Video: "Custer's Last Stand (One More Daemon)"
+  by Motorpsycho - Topic (_kUcMcoe7FQ), the tab's default and the one the owner named; 154 anchors
+  for 154 bars, bar 1 at 0:00.57, at most 0.09 s from the tempo map. Topic uploads are sometimes
+  blocked in Norway. The cover is It's a Love Cult (2002), the studio album; the song is also on
+  Roadwork Vol. 3, live. No section markers; names follow the bass. Almost everything is one two-bar
+  riff: a B pedal and the turn E–F–F♯. Build a–d (1–24) are the same riff with more notes each time.
+  In the verses every other phrase starts on B♭. Turnaround (37–42) and Descent (61–64) walk
+  B–B♭–A–A♭ down to G. Bridge (81–90) moves through A, C and G. Riff ×8 and Riff ×7 at 121–150 are
+  one stretch of 15 repeats split in two. Lyrics are synced from the file's Vocals track; its text
+  has no line breaks, so lines are cut by timing, and the words sit in the wrong bars in places.

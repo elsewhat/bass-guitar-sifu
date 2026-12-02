@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "Mountain (2026 tab)"
+artist: Motorpsycho
+source: { file: "Motorpsycho-Mountain-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (pick)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: EJu2JZLMvQ0
+    songsterr: { songId: 7900589, revisionId: 10308444 }
+    sync: [
+      { bar: 1, ms: 10010 }, { bar: 2, ms: 11980 }, { bar: 3, ms: 13940 }, { bar: 4, ms: 16350 }, { bar: 5, ms: 18340 },
+      { bar: 6, ms: 20310 }, { bar: 7, ms: 22240 }, { bar: 8, ms: 24190 }, { bar: 9, ms: 26140 }, { bar: 10, ms: 28070 },
+      { bar: 11, ms: 30050 }, { bar: 12, ms: 31980 }, { bar: 13, ms: 33410 }, { bar: 14, ms: 35380 }, { bar: 15, ms: 37310 },
+      { bar: 16, ms: 39250 }, { bar: 17, ms: 41210 }, { bar: 18, ms: 43180 }, { bar: 19, ms: 45080 }, { bar: 20, ms: 47010 },
+      { bar: 21, ms: 48940 }, { bar: 22, ms: 50910 }, { bar: 23, ms: 52880 }, { bar: 24, ms: 54820 }, { bar: 25, ms: 56780 },
+      { bar: 26, ms: 58760 }, { bar: 27, ms: 60690 }, { bar: 28, ms: 62620 }, { bar: 29, ms: 64550 }, { bar: 30, ms: 66490 },
+      { bar: 31, ms: 68430 }, { bar: 32, ms: 70390 }, { bar: 33, ms: 72350 }, { bar: 34, ms: 74320 }, { bar: 35, ms: 76270 },
+      { bar: 36, ms: 78190 }, { bar: 37, ms: 80120 }, { bar: 38, ms: 82090 }, { bar: 39, ms: 84020 }, { bar: 40, ms: 85910 },
+      { bar: 41, ms: 87800 }, { bar: 42, ms: 89760 }, { bar: 43, ms: 91690 }, { bar: 44, ms: 93600 }, { bar: 45, ms: 95530 },
+      { bar: 46, ms: 97460 }, { bar: 47, ms: 99360 }, { bar: 48, ms: 101260 }, { bar: 49, ms: 103190 }, { bar: 50, ms: 105130 },
+      { bar: 51, ms: 107030 }, { bar: 52, ms: 108910 }, { bar: 53, ms: 110830 }, { bar: 54, ms: 112760 }, { bar: 55, ms: 114700 },
+      { bar: 56, ms: 116640 }, { bar: 57, ms: 118570 }, { bar: 58, ms: 120500 }, { bar: 59, ms: 122400 }, { bar: 60, ms: 124330 },
+      { bar: 61, ms: 126230 }, { bar: 62, ms: 128170 }, { bar: 63, ms: 130030 }, { bar: 64, ms: 131930 }, { bar: 65, ms: 133830 },
+      { bar: 66, ms: 135730 }, { bar: 67, ms: 137630 }, { bar: 68, ms: 139530 }, { bar: 69, ms: 141430 }, { bar: 70, ms: 143340 },
+      { bar: 71, ms: 145270 }, { bar: 72, ms: 147170 }, { bar: 73, ms: 149070 }, { bar: 74, ms: 151000 }, { bar: 75, ms: 152870 },
+      { bar: 76, ms: 154800 }, { bar: 77, ms: 156700 }, { bar: 78, ms: 158640 }, { bar: 79, ms: 160540 }, { bar: 80, ms: 162470 },
+      { bar: 81, ms: 164370 }, { bar: 82, ms: 166300 }, { bar: 83, ms: 168200 }, { bar: 84, ms: 170100 }, { bar: 85, ms: 171980 },
+      { bar: 86, ms: 173880 }, { bar: 87, ms: 175810 }, { bar: 88, ms: 177710 }, { bar: 89, ms: 179610 }, { bar: 90, ms: 181510 },
+      { bar: 91, ms: 183410 }, { bar: 92, ms: 185280 }, { bar: 93, ms: 187210 }, { bar: 94, ms: 189070 }, { bar: 95, ms: 190970 },
+      { bar: 96, ms: 192840 }, { bar: 97, ms: 194750 }, { bar: 98, ms: 196640 }, { bar: 99, ms: 198540 }, { bar: 100, ms: 200410 },
+      { bar: 101, ms: 202280 }, { bar: 102, ms: 204110 }, { bar: 103, ms: 205980 }, { bar: 104, ms: 207850 }, { bar: 105, ms: 209710 },
+      { bar: 106, ms: 211550 }, { bar: 107, ms: 213420 }, { bar: 108, ms: 215310 }, { bar: 109, ms: 217150 }, { bar: 110, ms: 218950 },
+      { bar: 111, ms: 220810 }, { bar: 112, ms: 222650 }, { bar: 113, ms: 224510 }, { bar: 114, ms: 226380 }, { bar: 115, ms: 228250 },
+      { bar: 116, ms: 230090 }, { bar: 117, ms: 231920 }, { bar: 118, ms: 233790 }, { bar: 119, ms: 235620 }, { bar: 120, ms: 237490 },
+      { bar: 121, ms: 239340 }, { bar: 122, ms: 241190 }, { bar: 123, ms: 243050 }, { bar: 124, ms: 244890 }, { bar: 125, ms: 246750 },
+      { bar: 126, ms: 248620 }, { bar: 127, ms: 250490 }, { bar: 128, ms: 252330 }, { bar: 129, ms: 254190 }, { bar: 130, ms: 256070 },
+      { bar: 131, ms: 257960 }, { bar: 132, ms: 259800 }, { bar: 133, ms: 261660 }, { bar: 134, ms: 263530 }, { bar: 135, ms: 265400 },
+      { bar: 136, ms: 267230 }, { bar: 137, ms: 269120 }, { bar: 138, ms: 270970 }, { bar: 139, ms: 272860 }, { bar: 140, ms: 274730 },
+      { bar: 141, ms: 276600 }, { bar: 142, ms: 278430 }, { bar: 143, ms: 280300 }, { bar: 144, ms: 282170 }, { bar: 145, ms: 284040 },
+      { bar: 146, ms: 285880 }, { bar: 147, ms: 287780 }, { bar: 148, ms: 289640 }, { bar: 149, ms: 291510 }, { bar: 150, ms: 293410 },
+      { bar: 151, ms: 295280 }, { bar: 152, ms: 297150 }, { bar: 153, ms: 299040 }, { bar: 154, ms: 300940 }, { bar: 155, ms: 302850 },
+      { bar: 156, ms: 304740 }, { bar: 157, ms: 306620 }, { bar: 158, ms: 308510 }, { bar: 159, ms: 310410 }, { bar: 160, ms: 312280 },
+      { bar: 161, ms: 314150 }, { bar: 162, ms: 316020 }, { bar: 163, ms: 317880 }, { bar: 164, ms: 319750 }, { bar: 165, ms: 321620 },
+      { bar: 166, ms: 323520 }, { bar: 167, ms: 325380 }, { bar: 168, ms: 327290 }, { bar: 169, ms: 329120 }, { bar: 170, ms: 331020 },
+      { bar: 171, ms: 332850 }, { bar: 172, ms: 334820 }, { bar: 173, ms: 336650 }, { bar: 174, ms: 338520 }, { bar: 175, ms: 340330 },
+      { bar: 176, ms: 342190 }, { bar: 177, ms: 344030 }, { bar: 178, ms: 345860 }, { bar: 179, ms: 347700 }, { bar: 180, ms: 349530 },
+      { bar: 181, ms: 351390 }, { bar: 182, ms: 353230 }, { bar: 183, ms: 355060 }, { bar: 184, ms: 356930 }, { bar: 185, ms: 358760 },
+      { bar: 186, ms: 360630 }, { bar: 187, ms: 362430 }, { bar: 188, ms: 364230 }, { bar: 189, ms: 366060 }, { bar: 190, ms: 367900 },
+      { bar: 191, ms: 369770 }, { bar: 192, ms: 371600 }, { bar: 193, ms: 373470 }, { bar: 194, ms: 375300 }, { bar: 195, ms: 377130 },
+      { bar: 196, ms: 378940 }, { bar: 197, ms: 380800 }, { bar: 198, ms: 382630 }, { bar: 199, ms: 384470 }, { bar: 200, ms: 386300 },
+      { bar: 201, ms: 388170 }, { bar: 202, ms: 389970 }, { bar: 203, ms: 391830 }, { bar: 204, ms: 393670 }, { bar: 205, ms: 395520 },
+      { bar: 206, ms: 397380 }, { bar: 207, ms: 399210 }, { bar: 208, ms: 401080 }, { bar: 209, ms: 402910 }, { bar: 210, ms: 404780 },
+      { bar: 211, ms: 406580 }, { bar: 212, ms: 408410 }, { bar: 213, ms: 410210 }, { bar: 214, ms: 412080 }, { bar: 215, ms: 413920 },
+      { bar: 216, ms: 415780 }, { bar: 217, ms: 417650 }, { bar: 218, ms: 419510 }, { bar: 219, ms: 421340 }, { bar: 220, ms: 423150 },
+      { bar: 221, ms: 425020 }, { bar: 222, ms: 426850 }, { bar: 223, ms: 428710 }, { bar: 224, ms: 430520 }, { bar: 225, ms: 432350 },
+      { bar: 226, ms: 434250 }, { bar: 227, ms: 436150 }, { bar: 228, ms: 437950 }, { bar: 229, ms: 439820 }, { bar: 230, ms: 441720 },
+      { bar: 231, ms: 443550 }, { bar: 232, ms: 445380 }, { bar: 233, ms: 447220 }, { bar: 234, ms: 449080 }, { bar: 235, ms: 450920 },
+      { bar: 236, ms: 452750 }, { bar: 237, ms: 454620 }, { bar: 238, ms: 456490 }, { bar: 239, ms: 458290 }, { bar: 240, ms: 460120 },
+      { bar: 241, ms: 461960 }, { bar: 242, ms: 463820 }, { bar: 243, ms: 465650 }, { bar: 244, ms: 467450 }, { bar: 245, ms: 469260 },
+      { bar: 246, ms: 471060 }, { bar: 247, ms: 472890 }, { bar: 248, ms: 474730 }, { bar: 249, ms: 476560 }, { bar: 250, ms: 478370 },
+      { bar: 251, ms: 480170 }, { bar: 252, ms: 481970 }, { bar: 253, ms: 483770 }, { bar: 254, ms: 485600 }, { bar: 255, ms: 487430 },
+      { bar: 256, ms: 489230 }, { bar: 257, ms: 491040 }, { bar: 258, ms: 492870 }, { bar: 259, ms: 494670 }, { bar: 260, ms: 496470 },
+      { bar: 261, ms: 498270 }, { bar: 262, ms: 500100 }, { bar: 263, ms: 501910 }, { bar: 264, ms: 503730 }, { bar: 265, ms: 505610 },
+      { bar: 266, ms: 507440 }, { bar: 267, ms: 509210 }, { bar: 268, ms: 510970 }, { bar: 269, ms: 512740 }, { bar: 270, ms: 514500 },
+      { bar: 271, ms: 516200 }, { bar: 272, ms: 517910 }, { bar: 273, ms: 519670 }, { bar: 274, ms: 521470 }, { bar: 275, ms: 523370 },
+      { bar: 276, ms: 525240 }, { bar: 277, ms: 527100 }, { bar: 278, ms: 528970 }, { bar: 279, ms: 530840 }, { bar: 280, ms: 532710 },
+      { bar: 281, ms: 534580 }, { bar: 282, ms: 536420 }, { bar: 283, ms: 538350 }, { bar: 284, ms: 540210 }, { bar: 285, ms: 542080 },
+      { bar: 286, ms: 543950 }, { bar: 287, ms: 545810 }, { bar: 288, ms: 547650 }, { bar: 289, ms: 549550 }, { bar: 290, ms: 551380 },
+      { bar: 291, ms: 553250 }, { bar: 292, ms: 555080 }, { bar: 293, ms: 556950 }, { bar: 294, ms: 558750 }, { bar: 295, ms: 560630 },
+      { bar: 296, ms: 562490 }, { bar: 297, ms: 564360 }, { bar: 298, ms: 566190 }, { bar: 299, ms: 568060 }, { bar: 300, ms: 569890 },
+      { bar: 301, ms: 571690 }, { bar: 302, ms: 573490 }, { bar: 303, ms: 575330 }, { bar: 304, ms: 577160 }, { bar: 305, ms: 578990 },
+      { bar: 306, ms: 580790 }, { bar: 307, ms: 582720 }, { bar: 308, ms: 584590 }, { bar: 309, ms: 586460 }, { bar: 310, ms: 588310 },
+      { bar: 311, ms: 590170 }, { bar: 312, ms: 592000 }, { bar: 313, ms: 593800 }, { bar: 314, ms: 595640 }, { bar: 315, ms: 597530 },
+      { bar: 316, ms: 599400 }, { bar: 317, ms: 601270 }, { bar: 318, ms: 603100 }, { bar: 319, ms: 604970 }, { bar: 320, ms: 606800 },
+      { bar: 321, ms: 608600 }, { bar: 322, ms: 610440 }, { bar: 323, ms: 612300 }, { bar: 324, ms: 613270 }, { bar: 325, ms: 615200 },
+      { bar: 326, ms: 617140 }, { bar: 327, ms: 619070 }, { bar: 328, ms: 621010 }, { bar: 329, ms: 622940 }, { bar: 330, ms: 624870 },
+      { bar: 331, ms: 626810 }, { bar: 332, ms: 628740 }, { bar: 333, ms: 630670 }, { bar: 334, ms: 632370 }, { bar: 335, ms: 634310 },
+      { bar: 336, ms: 636210 }, { bar: 337, ms: 638080 }, { bar: 338, ms: 639980 }, { bar: 339, ms: 641880 }, { bar: 340, ms: 643770 },
+      { bar: 341, ms: 645680 }, { bar: 342, ms: 647580 }, { bar: 343, ms: 649480 }, { bar: 344, ms: 651380 }, { bar: 345, ms: 653280 },
+      { bar: 346, ms: 655180 }, { bar: 347, ms: 657080 }, { bar: 348, ms: 659010 }, { bar: 349, ms: 660940 }, { bar: 350, ms: 662880 },
+      { bar: 351, ms: 664780 }, { bar: 352, ms: 666650 }, { bar: 353, ms: 668540 },
+      ]
+cover: { album: "Mountain", itunesId: 1783754974 }
+chunks:
+  - { name: Intro a, bars: [4, 7] }
+  - { name: Intro b, bars: [8, 12] }
+  - { name: Riff, bars: [13, 16] }
+  - { name: Riff turn, bars: [17, 20] }
+  - { name: Riff, bars: [21, 24] }
+  - { name: Riff turn, bars: [25, 28] }
+  - { name: Riff, bars: [29, 32] }
+  - { name: Riff turn, bars: [33, 36] }
+  - { name: B pedal, bars: [37, 40] }
+  - { name: Riff turn, bars: [41, 44] }
+  - { name: B pedal, bars: [45, 52] }
+  - { name: Riff, bars: [53, 56] }
+  - { name: Riff turn, bars: [57, 60] }
+  - { name: Descent a, bars: [61, 64] }
+  - { name: Descent b, bars: [65, 68] }
+  - { name: Descent a, bars: [69, 72] }
+  - { name: Descent b, bars: [73, 76] }
+  - { name: Chords a, bars: [77, 80] }
+  - { name: Chords a ×2, bars: [81, 88] }
+  - { name: Chords b, bars: [89, 92] }
+  - { name: Climb, bars: [93, 100] }
+  - { name: Groove 1, bars: [101, 108] }
+  - { name: Groove 2, bars: [109, 116] }
+  - { name: Groove 3, bars: [117, 124] }
+  - { name: Groove 4, bars: [125, 132] }
+  - { name: Groove 5, bars: [133, 140] }
+  - { name: Groove 6, bars: [141, 148] }
+  - { name: Groove 7, bars: [149, 154] }
+  - { name: F♯ pedal, bars: [155, 159] }
+  - { name: Groove 8, bars: [160, 164] }
+  - { name: E climb, bars: [165, 172] }
+  - { name: Jam 1, bars: [173, 180] }
+  - { name: Jam 2, bars: [181, 188] }
+  - { name: Jam 3, bars: [189, 196] }
+  - { name: Jam 4, bars: [197, 204] }
+  - { name: Jam 5, bars: [205, 212] }
+  - { name: Jam 6, bars: [213, 220] }
+  - { name: Jam 7, bars: [221, 227] }
+  - { name: Stops a, bars: [228, 233] }
+  - { name: Stops b, bars: [234, 239] }
+  - { name: Groove return, bars: [240, 243] }
+  - { name: A♭ section, bars: [244, 251] }
+  - { name: B pedal, bars: [252, 259] }
+  - { name: Turn, bars: [260, 265] }
+  - { name: C♯ stops, bars: [266, 273] }
+  - { name: Riff, bars: [274, 277] }
+  - { name: Riff turn, bars: [278, 281] }
+  - { name: Riff, bars: [282, 285] }
+  - { name: Riff turn, bars: [286, 289] }
+  - { name: B pedal, bars: [290, 293] }
+  - { name: Riff turn, bars: [294, 297] }
+  - { name: Break, bars: [298, 305] }
+  - { name: Riff, bars: [306, 309] }
+  - { name: Riff turn, bars: [310, 313] }
+  - { name: Riff, bars: [314, 317] }
+  - { name: Riff turn, bars: [318, 321] }
+  - { name: Ending, bars: [322, 324] }
+  - { name: C♯ pedal, bars: [340, 353] }
+fingeringOverrides: []
+notes: >-
+  A copy of Mountain for comparing (ADR-0029): this one is the owner's unpublished Songsterr tab of
+  2026-11-09, songs/mountain is Songsterr's public AI-generated tab of 2025-12-05 (360 bars at 125
+  BPM). Both play the same video. The owner removes the copy that is not kept. C♯ standard (C♯ F♯ B
+  E), 123 BPM, 353 bars (11:28 by the tempo map). Bar 3 is 5/4, bar 12 is 3/4 and bar 323 is 2/4.
+  Tacet: 1–3, 50, 325–339. 50 dead notes. The tab is the owner's unpublished Songsterr tab (song
+  7900589, revision 10308444); its track names are those of Songsterr's AI-generated tabs, so treat
+  it as one: Songsterr's points for such tabs can sit a quarter or an eighth note late (ADR-0029),
+  check the tab ring against the bass by ear. The tab is not public, so its meta could not be read;
+  the video list was read from Songsterr in a browser and a temporary preload answered fetch-video's
+  Songsterr requests with it (the API refuses scripts), so the alignment and --write are the
+  script's own. Video: "Mountain" by Motorpsycho - Topic (EJu2JZLMvQ0), the tab's default; the owner
+  gave the channel, not a video. 353 anchors for 353 bars, bar 1 at 0:10.01. The recording runs at
+  ×0.958 of the score's bar lengths (about 128 BPM against the notated 123) and ends 27 s before the
+  tempo map, which the anchors take up; Count and Synth play at the notated tempo. Topic uploads are
+  sometimes blocked in Norway. No section markers; names follow songs/mountain where the material is
+  the same. Riff: E–F–F♯ and F♯–E–A–B♭ (two bars, twice); Riff turn ends C♯–B–A–F♯. B pedal 45–52
+  has the rest bar 50 inside. Descent: C♯–B–A♭–F♯–E and F♯–E–C♯–B–A. Chords: B–C♯, E–C♯, E–F♯, A–F♯.
+  Groove 1–8 (101–164) are a two-bar F♯ figure and Jam 1–7 (173–227) improvise on it; both are cut
+  into 8-bar chunks, not phrases. Stops (228–239) and Break (298–305) are single notes with rest
+  bars between. C♯ pedal (340–353) is 14 identical bars. Lyrics are synced from the file's Vocals
+  track; its text has no line breaks, so lines are cut by timing, and the words sit in the wrong
+  bars in places.

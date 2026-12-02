@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "The Golden Core"
+artist: Motorpsycho
+source: { file: "Motorpsycho-The Golden Core-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (pick)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: "-AGIPxgahMM"
+    songsterr: { songId: 7900662, revisionId: 10308546 }
+    sync: [
+      { bar: 1, ms: 410 }, { bar: 2, ms: 3180 }, { bar: 3, ms: 5940 }, { bar: 4, ms: 8710 }, { bar: 5, ms: 11440 },
+      { bar: 6, ms: 14210 }, { bar: 7, ms: 16970 }, { bar: 8, ms: 19740 }, { bar: 9, ms: 22470 }, { bar: 10, ms: 25270 },
+      { bar: 11, ms: 28040 }, { bar: 12, ms: 30810 }, { bar: 13, ms: 33580 }, { bar: 14, ms: 36380 }, { bar: 15, ms: 39110 },
+      { bar: 16, ms: 41880 }, { bar: 17, ms: 44680 }, { bar: 18, ms: 47440 }, { bar: 19, ms: 50180 }, { bar: 20, ms: 52940 },
+      { bar: 21, ms: 55710 }, { bar: 22, ms: 58490 }, { bar: 23, ms: 61250 }, { bar: 24, ms: 64050 }, { bar: 25, ms: 66780 },
+      { bar: 26, ms: 69550 }, { bar: 27, ms: 72320 }, { bar: 28, ms: 75080 }, { bar: 29, ms: 77820 }, { bar: 30, ms: 80580 },
+      { bar: 31, ms: 83350 }, { bar: 32, ms: 86090 }, { bar: 33, ms: 88890 }, { bar: 34, ms: 91620 }, { bar: 35, ms: 94320 },
+      { bar: 36, ms: 97090 }, { bar: 37, ms: 99860 }, { bar: 38, ms: 102630 }, { bar: 39, ms: 105390 }, { bar: 40, ms: 108150 },
+      { bar: 41, ms: 110960 }, { bar: 42, ms: 113730 }, { bar: 43, ms: 116460 }, { bar: 44, ms: 119220 }, { bar: 45, ms: 121990 },
+      { bar: 46, ms: 124760 }, { bar: 47, ms: 127490 }, { bar: 48, ms: 130290 }, { bar: 49, ms: 133030 }, { bar: 50, ms: 135790 },
+      { bar: 51, ms: 138570 }, { bar: 52, ms: 141300 }, { bar: 53, ms: 144060 }, { bar: 54, ms: 146800 }, { bar: 55, ms: 149570 },
+      { bar: 56, ms: 152330 }, { bar: 57, ms: 155100 }, { bar: 58, ms: 157900 }, { bar: 59, ms: 160640 }, { bar: 60, ms: 163400 },
+      { bar: 61, ms: 166170 }, { bar: 62, ms: 168910 }, { bar: 63, ms: 171710 }, { bar: 64, ms: 174440 }, { bar: 65, ms: 177210 },
+      { bar: 66, ms: 179970 }, { bar: 67, ms: 182740 }, { bar: 68, ms: 185510 }, { bar: 69, ms: 188270 }, { bar: 70, ms: 191010 },
+      { bar: 71, ms: 193790 }, { bar: 72, ms: 196520 }, { bar: 73, ms: 199280 }, { bar: 74, ms: 202050 }, { bar: 75, ms: 204850 },
+      { bar: 76, ms: 207580 }, { bar: 77, ms: 210320 }, { bar: 78, ms: 213080 }, { bar: 79, ms: 215820 }, { bar: 80, ms: 218580 },
+      { bar: 81, ms: 221320 }, { bar: 82, ms: 224090 }, { bar: 83, ms: 226820 }, { bar: 84, ms: 229620 }, { bar: 85, ms: 232360 },
+      { bar: 86, ms: 235120 }, { bar: 87, ms: 237890 }, { bar: 88, ms: 240690 }, { bar: 89, ms: 243450 }, { bar: 90, ms: 246220 },
+      { bar: 91, ms: 248960 }, { bar: 92, ms: 251690 }, { bar: 93, ms: 254460 }, { bar: 94, ms: 257230 }, { bar: 95, ms: 259960 },
+      { bar: 96, ms: 262730 }, { bar: 97, ms: 265490 }, { bar: 98, ms: 268260 }, { bar: 99, ms: 271000 }, { bar: 100, ms: 273790 },
+      { bar: 101, ms: 276530 }, { bar: 102, ms: 279300 }, { bar: 103, ms: 282070 }, { bar: 104, ms: 284830 }, { bar: 105, ms: 287600 },
+      { bar: 106, ms: 290360 }, { bar: 107, ms: 293130 }, { bar: 108, ms: 295900 }, { bar: 109, ms: 298630 }, { bar: 110, ms: 301400 },
+      { bar: 111, ms: 304170 }, { bar: 112, ms: 306940 }, { bar: 113, ms: 309710 }, { bar: 114, ms: 312440 }, { bar: 115, ms: 315210 },
+      { bar: 116, ms: 317970 }, { bar: 117, ms: 320740 }, { bar: 118, ms: 323510 }, { bar: 119, ms: 326240 }, { bar: 120, ms: 329010 },
+      { bar: 121, ms: 331780 }, { bar: 122, ms: 334550 }, { bar: 123, ms: 337320 }, { bar: 124, ms: 340080 }, { bar: 125, ms: 342820 },
+      { bar: 126, ms: 345580 }, { bar: 127, ms: 348350 }, { bar: 128, ms: 351120 }, { bar: 129, ms: 353850 }, { bar: 130, ms: 356620 },
+      { bar: 131, ms: 359360 }, { bar: 132, ms: 362130 }, { bar: 133, ms: 364860 }, { bar: 134, ms: 367630 }, { bar: 135, ms: 370400 },
+      { bar: 136, ms: 373160 }, { bar: 137, ms: 375930 }, { bar: 138, ms: 378690 }, { bar: 139, ms: 381460 }, { bar: 140, ms: 384230 },
+      { bar: 141, ms: 386940 }, { bar: 142, ms: 389700 }, { bar: 143, ms: 392440 }, { bar: 144, ms: 395240 }, { bar: 145, ms: 397970 },
+      { bar: 146, ms: 400740 }, { bar: 147, ms: 403480 }, { bar: 148, ms: 406240 }, { bar: 149, ms: 409000 }, { bar: 150, ms: 411770 },
+      { bar: 151, ms: 414540 }, { bar: 152, ms: 417310 }, { bar: 153, ms: 420040 }, { bar: 154, ms: 422810 }, { bar: 155, ms: 425580 },
+      { bar: 156, ms: 428310 }, { bar: 157, ms: 431080 }, { bar: 158, ms: 433880 }, { bar: 159, ms: 436610 }, { bar: 160, ms: 439380 },
+      { bar: 161, ms: 442150 }, { bar: 162, ms: 444920 }, { bar: 163, ms: 447660 }, { bar: 164, ms: 450450 }, { bar: 165, ms: 453190 },
+      { bar: 166, ms: 455950 }, { bar: 167, ms: 458720 }, { bar: 168, ms: 461490 }, { bar: 169, ms: 464220 }, { bar: 170, ms: 466990 },
+      { bar: 171, ms: 469770 }, { bar: 172, ms: 472560 }, { bar: 173, ms: 475300 }, { bar: 174, ms: 478040 }, { bar: 175, ms: 480800 },
+      { bar: 176, ms: 483560 }, { bar: 177, ms: 486330 }, { bar: 178, ms: 489100 }, { bar: 179, ms: 491840 }, { bar: 180, ms: 494600 },
+      { bar: 181, ms: 497370 }, { bar: 182, ms: 500140 }, { bar: 183, ms: 502910 }, { bar: 184, ms: 505660 }, { bar: 185, ms: 508410 },
+      { bar: 186, ms: 511170 }, { bar: 187, ms: 513940 }, { bar: 188, ms: 516710 }, { bar: 189, ms: 519440 }, { bar: 190, ms: 522210 },
+      { bar: 191, ms: 524990 }, { bar: 192, ms: 527750 }, { bar: 193, ms: 530520 }, { bar: 194, ms: 533250 }, { bar: 195, ms: 536020 },
+      { bar: 196, ms: 538780 }, { bar: 197, ms: 541550 }, { bar: 198, ms: 544320 }, { bar: 199, ms: 547080 }, { bar: 200, ms: 549820 },
+      { bar: 201, ms: 552530 }, { bar: 202, ms: 555290 }, { bar: 203, ms: 558030 }, { bar: 204, ms: 560830 }, { bar: 205, ms: 563600 },
+      { bar: 206, ms: 566360 }, { bar: 207, ms: 569130 }, { bar: 208, ms: 571890 }, { bar: 209, ms: 574630 }, { bar: 210, ms: 577390 },
+      { bar: 211, ms: 580160 }, { bar: 212, ms: 582930 }, { bar: 213, ms: 585700 }, { bar: 214, ms: 588500 }, { bar: 215, ms: 591230 },
+      { bar: 216, ms: 593970 }, { bar: 217, ms: 596730 }, { bar: 218, ms: 599500 }, { bar: 219, ms: 602260 }, { bar: 220, ms: 605020 },
+      { bar: 221, ms: 607760 }, { bar: 222, ms: 610530 }, { bar: 223, ms: 613290 }, { bar: 224, ms: 616030 }, { bar: 225, ms: 618800 },
+      { bar: 226, ms: 621590 }, { bar: 227, ms: 624360 }, { bar: 228, ms: 627130 }, { bar: 229, ms: 629830 }, { bar: 230, ms: 632590 },
+      { bar: 231, ms: 635370 }, { bar: 232, ms: 638130 }, { bar: 233, ms: 640900 }, { bar: 234, ms: 643660 }, { bar: 235, ms: 646430 },
+      { bar: 236, ms: 649230 }, { bar: 237, ms: 652000 }, { bar: 238, ms: 654730 }, { bar: 239, ms: 657460 }, { bar: 240, ms: 660230 },
+      { bar: 241, ms: 662980 }, { bar: 242, ms: 665740 }, { bar: 243, ms: 668470 }, { bar: 244, ms: 671260 }, { bar: 245, ms: 674040 },
+      { bar: 246, ms: 676800 }, { bar: 247, ms: 679540 }, { bar: 248, ms: 682340 }, { bar: 249, ms: 685070 }, { bar: 250, ms: 687840 },
+      { bar: 251, ms: 690580 }, { bar: 252, ms: 693350 }, { bar: 253, ms: 696110 }, { bar: 254, ms: 698880 }, { bar: 255, ms: 701620 },
+      { bar: 256, ms: 704380 }, { bar: 257, ms: 707150 }, { bar: 258, ms: 709950 }, { bar: 259, ms: 712680 }, { bar: 260, ms: 715420 },
+      { bar: 261, ms: 718190 }, { bar: 262, ms: 720930 }, { bar: 263, ms: 723690 }, { bar: 264, ms: 726460 }, { bar: 265, ms: 729230 },
+      { bar: 266, ms: 731990 }, { bar: 267, ms: 734730 }, { bar: 268, ms: 737530 }, { bar: 269, ms: 740260 }, { bar: 270, ms: 743030 },
+      { bar: 271, ms: 745800 }, { bar: 272, ms: 748570 }, { bar: 273, ms: 751400 }, { bar: 274, ms: 754500 }, { bar: 275, ms: 757250 },
+      { bar: 276, ms: 759980 },
+      ]
+cover: { album: "Timothy's Monster", itunesId: 1701791348 }
+chunks:
+  - { name: Intro, bars: [10, 16] }
+  - { name: Theme a, bars: [17, 24] }
+  - { name: Theme b, bars: [25, 32] }
+  - { name: Verse 1 a, bars: [33, 36] }
+  - { name: Verse 1 b, bars: [37, 40] }
+  - { name: Verse 1 c, bars: [41, 44] }
+  - { name: Verse 1 d, bars: [45, 49] }
+  - { name: Theme a, bars: [50, 57] }
+  - { name: Theme b, bars: [58, 65] }
+  - { name: Verse 2 a, bars: [66, 69] }
+  - { name: Verse 2 b, bars: [70, 73] }
+  - { name: Verse 2 c, bars: [74, 77] }
+  - { name: Verse 2 d, bars: [78, 82] }
+  - { name: Theme a, bars: [83, 90] }
+  - { name: Theme b, bars: [91, 98] }
+  - { name: Theme a, bars: [99, 106] }
+  - { name: Theme b, bars: [107, 114] }
+  - { name: C♯ cycle, bars: [115, 122] }
+  - { name: C♯ cycle ×2, bars: [123, 138] }
+  - { name: C♯ cycle ×2, bars: [139, 154] }
+  - { name: C♯ cycle, bars: [155, 162] }
+  - { name: Turn, bars: [163, 164] }
+  - { name: Peak a, bars: [165, 172] }
+  - { name: Peak b, bars: [173, 180] }
+  - { name: Peak a, bars: [181, 188] }
+  - { name: Peak b, bars: [189, 196] }
+  - { name: Peak end, bars: [197, 203] }
+  - { name: C♯ cycle ×2, bars: [211, 226] }
+  - { name: Turn, bars: [227, 228] }
+  - { name: Peak (stops), bars: [229, 236] }
+  - { name: Peak c, bars: [237, 243] }
+  - { name: Break, bars: [244, 250] }
+  - { name: Finale, bars: [251, 258] }
+  - { name: Theme a, bars: [259, 266] }
+  - { name: Ending, bars: [267, 273] }
+fingeringOverrides: []
+notes: >-
+  E♭ standard (E♭ A♭ C♯ F♯), 87 BPM, 4/4, 276 bars (12:41). Tacet: 1–9, 204–210, 274–276. Nearly
+  every note is an eighth: eight to the bar on one pitch. The tab is the owner's unpublished
+  Songsterr tab (song 7900662, revision 10308546); its track names are those of Songsterr's
+  AI-generated tabs, so treat it as one: Songsterr's points for such tabs can sit a quarter or an
+  eighth note late (ADR-0029), check the tab ring against the bass by ear. The tab is not public, so
+  its meta could not be read; the video list was read from Songsterr in a browser and a temporary
+  preload answered fetch-video's Songsterr requests with it (the API refuses scripts), so the
+  alignment and --write are the script's own. Video: "The Golden Core" by Motorpsycho - Topic
+  (-AGIPxgahMM), the tab's default and the one the owner named; 276 anchors for 276 bars, bar 1 at
+  0:00.41, at most 0.99 s from the tempo map (bar 274). Topic uploads are sometimes blocked in
+  Norway. The fingering solver re-tabs 286 notes, most of them F♯ from the 10th fret of the A♭
+  string to the open F♯ string; no overrides were added. No section markers; names follow the bass.
+  Theme a: F♯ four bars, B two, E two. Theme b: F♯ four bars, E two, E♭ two. Verse: C♯, C♯, B, E♭,
+  then the A♭–F♯–F figure and B♭. C♯ cycle (115–162, 211–226): C♯, A♭, E, F♯, two bars each. Peak
+  (165–203, 229–243): F♯ and A♭ against E♭ and E, 8 bars a round; 229–232 are single hits. Break
+  (244–250) holds notes over rests. Lyrics are synced from the file's Vocals track; its text has no
+  line breaks, so lines are cut by timing, and the words sit in the wrong bars in places.

@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "The Nerve Tattoo"
+artist: Motorpsycho
+source: { file: "Motorpsycho-The Nerve Tattoo-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (pick)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: JzlUaOtaO-w
+    songsterr: { songId: 7900447, revisionId: 10308259 }
+    sync: [
+      { bar: 1, ms: 8010 }, { bar: 2, ms: 9710 }, { bar: 3, ms: 11410 }, { bar: 4, ms: 13040 }, { bar: 5, ms: 14740 },
+      { bar: 6, ms: 16440 }, { bar: 7, ms: 18110 }, { bar: 8, ms: 19780 }, { bar: 9, ms: 21480 }, { bar: 10, ms: 23170 },
+      { bar: 11, ms: 24840 }, { bar: 12, ms: 26510 }, { bar: 13, ms: 28170 }, { bar: 14, ms: 29850 }, { bar: 15, ms: 31510 },
+      { bar: 16, ms: 33180 }, { bar: 17, ms: 34880 }, { bar: 18, ms: 36580 }, { bar: 19, ms: 38240 }, { bar: 20, ms: 39920 },
+      { bar: 21, ms: 41610 }, { bar: 22, ms: 43280 }, { bar: 23, ms: 44980 }, { bar: 24, ms: 46650 }, { bar: 25, ms: 48340 },
+      { bar: 26, ms: 50010 }, { bar: 27, ms: 51680 }, { bar: 28, ms: 53380 }, { bar: 29, ms: 55050 }, { bar: 30, ms: 56740 },
+      { bar: 31, ms: 58450 }, { bar: 32, ms: 60150 }, { bar: 33, ms: 61850 }, { bar: 34, ms: 63510 }, { bar: 35, ms: 65180 },
+      { bar: 36, ms: 66880 }, { bar: 37, ms: 68550 }, { bar: 38, ms: 70220 }, { bar: 39, ms: 71910 }, { bar: 40, ms: 73580 },
+      { bar: 41, ms: 75250 }, { bar: 42, ms: 76950 }, { bar: 43, ms: 78620 }, { bar: 44, ms: 80310 }, { bar: 45, ms: 81980 },
+      { bar: 46, ms: 83680 }, { bar: 47, ms: 85350 }, { bar: 48, ms: 87060 }, { bar: 49, ms: 88760 }, { bar: 50, ms: 90460 },
+      { bar: 51, ms: 92120 }, { bar: 52, ms: 93790 }, { bar: 53, ms: 95460 }, { bar: 54, ms: 97160 }, { bar: 55, ms: 98830 },
+      { bar: 56, ms: 100520 }, { bar: 57, ms: 102190 }, { bar: 58, ms: 103860 }, { bar: 59, ms: 105560 }, { bar: 60, ms: 107220 },
+      { bar: 61, ms: 108920 }, { bar: 62, ms: 110620 }, { bar: 63, ms: 112290 }, { bar: 64, ms: 113990 }, { bar: 65, ms: 115700 },
+      { bar: 66, ms: 117400 }, { bar: 67, ms: 119100 }, { bar: 68, ms: 120740 }, { bar: 69, ms: 122430 }, { bar: 70, ms: 124130 },
+      { bar: 71, ms: 125800 }, { bar: 72, ms: 127500 }, { bar: 73, ms: 129160 }, { bar: 74, ms: 130830 }, { bar: 75, ms: 132500 },
+      { bar: 76, ms: 134200 }, { bar: 77, ms: 135900 }, { bar: 78, ms: 137570 }, { bar: 79, ms: 139260 }, { bar: 80, ms: 140930 },
+      { bar: 81, ms: 142630 }, { bar: 82, ms: 144340 }, { bar: 83, ms: 146000 }, { bar: 84, ms: 147700 }, { bar: 85, ms: 149370 },
+      { bar: 86, ms: 151040 }, { bar: 87, ms: 152740 }, { bar: 88, ms: 154410 }, { bar: 89, ms: 156100 }, { bar: 90, ms: 157780 },
+      { bar: 91, ms: 159470 }, { bar: 92, ms: 161200 }, { bar: 93, ms: 162900 }, { bar: 94, ms: 164610 }, { bar: 95, ms: 166290 },
+      { bar: 96, ms: 167940 }, { bar: 97, ms: 169610 }, { bar: 98, ms: 171270 }, { bar: 99, ms: 172980 }, { bar: 100, ms: 174680 },
+      { bar: 101, ms: 176380 }, { bar: 102, ms: 178040 }, { bar: 103, ms: 179710 }, { bar: 104, ms: 181410 }, { bar: 105, ms: 183080 },
+      { bar: 106, ms: 184750 }, { bar: 107, ms: 186440 }, { bar: 108, ms: 188140 }, { bar: 109, ms: 189810 }, { bar: 110, ms: 191480 },
+      { bar: 111, ms: 193150 }, { bar: 112, ms: 194810 }, { bar: 113, ms: 196510 }, { bar: 114, ms: 198210 }, { bar: 115, ms: 199910 },
+      { bar: 116, ms: 201550 }, { bar: 117, ms: 203250 }, { bar: 118, ms: 204920 }, { bar: 119, ms: 206590 }, { bar: 120, ms: 208260 },
+      { bar: 121, ms: 209950 }, { bar: 122, ms: 211650 }, { bar: 123, ms: 213320 }, { bar: 124, ms: 215020 }, { bar: 125, ms: 216680 },
+      { bar: 126, ms: 218350 }, { bar: 127, ms: 220020 }, { bar: 128, ms: 221720 }, { bar: 129, ms: 223420 }, { bar: 130, ms: 225120 },
+      { bar: 131, ms: 226780 }, { bar: 132, ms: 228450 }, { bar: 133, ms: 230160 }, { bar: 134, ms: 231860 }, { bar: 135, ms: 233560 },
+      { bar: 136, ms: 235220 }, { bar: 137, ms: 236890 }, { bar: 138, ms: 238590 }, { bar: 139, ms: 240260 }, { bar: 140, ms: 241960 },
+      { bar: 141, ms: 243630 }, { bar: 142, ms: 245320 }, { bar: 143, ms: 246990 }, { bar: 144, ms: 248690 }, { bar: 145, ms: 250360 },
+      { bar: 146, ms: 252060 }, { bar: 147, ms: 253720 }, { bar: 148, ms: 255390 }, { bar: 149, ms: 257090 }, { bar: 150, ms: 258800 },
+      { bar: 151, ms: 260460 }, { bar: 152, ms: 262130 }, { bar: 153, ms: 263800 }, { bar: 154, ms: 265500 }, { bar: 155, ms: 267200 },
+      ]
+cover: { album: "Blissard", itunesId: 505504230 }
+chunks:
+  - { name: Intro a, bars: [1, 4] }
+  - { name: Intro b, bars: [5, 8] }
+  - { name: Intro c, bars: [9, 12] }
+  - { name: Verse 1 a, bars: [13, 16] }
+  - { name: Verse 1 b, bars: [17, 20] }
+  - { name: Verse 1 c, bars: [21, 24] }
+  - { name: Verse 1 d, bars: [25, 28] }
+  - { name: Chorus 1 a, bars: [29, 32] }
+  - { name: Chorus 1 b, bars: [33, 36] }
+  - { name: Chorus 1 c, bars: [37, 40] }
+  - { name: Chorus 1 d, bars: [41, 44] }
+  - { name: Verse 2 a, bars: [45, 48] }
+  - { name: Verse 2 b, bars: [49, 52] }
+  - { name: Verse 2 c, bars: [53, 56] }
+  - { name: Verse 2 d, bars: [57, 60] }
+  - { name: Chorus 2 a, bars: [61, 64] }
+  - { name: Chorus 2 b, bars: [65, 68] }
+  - { name: Chorus 2 c, bars: [69, 72] }
+  - { name: Bridge a, bars: [73, 76] }
+  - { name: Bridge b, bars: [77, 80] }
+  - { name: Bridge c, bars: [81, 84] }
+  - { name: Bridge d, bars: [85, 88] }
+  - { name: Bridge e, bars: [89, 92] }
+  - { name: Build a, bars: [93, 96] }
+  - { name: Build b, bars: [97, 100] }
+  - { name: Build b repeat, bars: [101, 104] }
+  - { name: Build c, bars: [105, 108] }
+  - { name: Intro reprise a, bars: [109, 112] }
+  - { name: Intro reprise b, bars: [113, 116] }
+  - { name: Intro reprise c, bars: [117, 120] }
+  - { name: Intro reprise d, bars: [121, 124] }
+  - { name: C pedal, bars: [125, 128] }
+  - { name: Break, bars: [129, 132] }
+  - { name: A pedal, bars: [133, 138] }
+  - { name: Outro a, bars: [139, 142] }
+  - { name: Outro b, bars: [143, 146] }
+  - { name: Outro c, bars: [147, 150] }
+  - { name: Ending, bars: [151, 154] }
+fingeringOverrides: []
+notes: >-
+  Standard tuning, 143 BPM, 4/4, 155 bars (4:20). Tacet: 155. The tab is the owner's unpublished
+  Songsterr tab (song 7900447, revision 10308259); its track names are those of Songsterr's
+  AI-generated tabs, so treat it as one: Songsterr's points for such tabs can sit a quarter or an
+  eighth note late (ADR-0029), check the tab ring against the bass by ear. The tab is not public, so
+  its meta could not be read; the video list was read from Songsterr in a browser and a temporary
+  preload answered fetch-video's Songsterr requests with it (the API refuses scripts), so the
+  alignment and --write are the script's own. Video: "Motorpsycho - The Nerve Tattoo" by Motorpsycho
+  (JzlUaOtaO-w), the tab's default and the one the owner named; 155 anchors for 155 bars, bar 1 at
+  0:08.01, at most 0.73 s from the tempo map (the last bar). The cover is Blissard (1996); the song
+  is also on The Nerve Tattoo E.P. (1995), and the video may be that single. No section markers;
+  names follow the bass. Intro: A–E, B–D, C♯, then F♯–E–D–B. Verse: F♯, D, A, A♭ and D, E in
+  eighths. Chorus: one long note a bar, B–B–A–A♭–F♯–F♯–D–E. Bridge (73–92): G–F♯–F in whole notes,
+  then eighths. Build (93–108): C♯, A and D. Break (129–132) is one A held over four bars. Lyrics
+  are synced from the file's Vocals track; its text has no line breaks, so lines are cut by timing,
+  and the words sit in the wrong bars in places.

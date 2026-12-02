@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "Walkin' With J"
+artist: Motorpsycho
+source: { file: "Motorpsycho-Walkin' With J-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (pick)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: Cjx241xEPEM
+    songsterr: { songId: 7900599, revisionId: 10308460 }
+    sync: [
+      { bar: 1, ms: 1040 }, { bar: 2, ms: 3210 }, { bar: 3, ms: 5340 }, { bar: 4, ms: 6410 }, { bar: 5, ms: 8580 },
+      { bar: 6, ms: 10710 }, { bar: 7, ms: 12840 }, { bar: 8, ms: 15010 }, { bar: 9, ms: 17140 }, { bar: 10, ms: 19240 },
+      { bar: 11, ms: 21410 }, { bar: 12, ms: 23540 }, { bar: 13, ms: 25670 }, { bar: 14, ms: 27840 }, { bar: 15, ms: 30020 },
+      { bar: 16, ms: 32150 }, { bar: 17, ms: 34320 }, { bar: 18, ms: 36450 }, { bar: 19, ms: 38580 }, { bar: 20, ms: 40710 },
+      { bar: 21, ms: 42850 }, { bar: 22, ms: 45010 }, { bar: 23, ms: 47150 }, { bar: 24, ms: 49290 }, { bar: 25, ms: 51450 },
+      { bar: 26, ms: 53580 }, { bar: 27, ms: 55710 }, { bar: 28, ms: 57890 }, { bar: 29, ms: 60020 }, { bar: 30, ms: 62150 },
+      { bar: 31, ms: 64280 }, { bar: 32, ms: 66450 }, { bar: 33, ms: 68590 }, { bar: 34, ms: 70750 }, { bar: 35, ms: 72880 },
+      { bar: 36, ms: 75050 }, { bar: 37, ms: 77190 }, { bar: 38, ms: 79320 }, { bar: 39, ms: 81450 }, { bar: 40, ms: 83590 },
+      { bar: 41, ms: 85760 }, { bar: 42, ms: 87930 }, { bar: 43, ms: 90070 }, { bar: 44, ms: 92200 }, { bar: 45, ms: 94330 },
+      { bar: 46, ms: 96470 }, { bar: 47, ms: 98600 }, { bar: 48, ms: 100760 }, { bar: 49, ms: 102900 }, { bar: 50, ms: 105040 },
+      { bar: 51, ms: 107170 }, { bar: 52, ms: 109300 }, { bar: 53, ms: 111460 }, { bar: 54, ms: 113630 }, { bar: 55, ms: 115730 },
+      { bar: 56, ms: 117930 }, { bar: 57, ms: 120070 }, { bar: 58, ms: 122200 }, { bar: 59, ms: 124330 }, { bar: 60, ms: 126500 },
+      { bar: 61, ms: 128630 }, { bar: 62, ms: 130770 }, { bar: 63, ms: 132870 }, { bar: 64, ms: 135040 }, { bar: 65, ms: 137200 },
+      { bar: 66, ms: 139340 }, { bar: 67, ms: 141480 }, { bar: 68, ms: 143650 }, { bar: 69, ms: 145780 }, { bar: 70, ms: 147920 },
+      { bar: 71, ms: 150080 }, { bar: 72, ms: 152220 }, { bar: 73, ms: 154320 }, { bar: 74, ms: 156480 }, { bar: 75, ms: 158650 },
+      { bar: 76, ms: 160780 }, { bar: 77, ms: 162920 }, { bar: 78, ms: 165080 }, { bar: 79, ms: 167220 }, { bar: 80, ms: 169360 },
+      { bar: 81, ms: 171490 }, { bar: 82, ms: 173630 }, { bar: 83, ms: 175760 }, { bar: 84, ms: 177930 }, { bar: 85, ms: 180060 },
+      { bar: 86, ms: 182190 }, { bar: 87, ms: 184330 }, { bar: 88, ms: 186470 }, { bar: 89, ms: 188630 }, { bar: 90, ms: 190730 },
+      { bar: 91, ms: 192890 }, { bar: 92, ms: 195030 }, { bar: 93, ms: 197170 }, { bar: 94, ms: 199340 }, { bar: 95, ms: 201470 },
+      { bar: 96, ms: 203600 }, { bar: 97, ms: 205770 }, { bar: 98, ms: 207910 }, { bar: 99, ms: 210070 }, { bar: 100, ms: 212200 },
+      { bar: 101, ms: 214340 }, { bar: 102, ms: 216470 }, { bar: 103, ms: 218610 }, { bar: 104, ms: 220740 }, { bar: 105, ms: 222900 },
+      { bar: 106, ms: 225010 }, { bar: 107, ms: 227170 }, { bar: 108, ms: 229310 }, { bar: 109, ms: 231440 }, { bar: 110, ms: 233610 },
+      { bar: 111, ms: 235710 },
+      ]
+cover: { album: "Let Them Eat Cake", itunesId: 505499337 }
+chunks:
+  - { name: Intro, bars: [3, 6] }
+  - { name: Verse 1 a, bars: [7, 10] }
+  - { name: Verse 1 b, bars: [11, 14] }
+  - { name: Pre-chorus, bars: [15, 19] }
+  - { name: Chorus, bars: [20, 21] }
+  - { name: Chorus ×2, bars: [22, 25] }
+  - { name: Chorus end, bars: [26, 27] }
+  - { name: Verse 2, bars: [31, 33] }
+  - { name: Pre-chorus, bars: [34, 38] }
+  - { name: Chorus, bars: [39, 40] }
+  - { name: Chorus ×2, bars: [41, 44] }
+  - { name: Chorus end, bars: [45, 46] }
+  - { name: Verse 3 a, bars: [55, 58] }
+  - { name: Verse 3 b, bars: [59, 62] }
+  - { name: Pre-chorus, bars: [63, 66] }
+  - { name: Outro, bars: [73, 74] }
+  - { name: Outro ×8, bars: [75, 90] }
+  - { name: Outro variation, bars: [91, 96] }
+  - { name: Outro push a, bars: [97, 100] }
+  - { name: Outro push b, bars: [101, 105] }
+  - { name: Ending, bars: [106, 111] }
+fingeringOverrides: []
+notes: >-
+  Standard tuning, 112 BPM, 4/4 with bar 3 in 2/4, 111 bars (3:57). Tacet: 1–2, 28–30, 47–54, 67–72.
+  The tab is the owner's unpublished Songsterr tab (song 7900599, revision 10308460); its track
+  names are those of Songsterr's AI-generated tabs, so treat it as one: Songsterr's points for such
+  tabs can sit a quarter or an eighth note late (ADR-0029), check the tab ring against the bass by
+  ear. The tab is not public, so its meta could not be read; the video list was read from Songsterr
+  in a browser and a temporary preload answered fetch-video's Songsterr requests with it (the API
+  refuses scripts), so the alignment and --write are the script's own. Video: "Motorpsycho - Walkin'
+  With J" by Motorpsycho (Cjx241xEPEM), the tab's default and the one the owner named; 111 anchors
+  for 111 bars, bar 1 at 0:01.04, at most 0.11 s from the tempo map. No section markers; names
+  follow the bass. Verse riff: C–B♭ then A–G–A–G–A–B♭ (two bars). Pre-chorus: C–E♭, G, A♭–E♭, G–F,
+  A♭–D (15–19, 34–38, and 63–66 without its first bar). Chorus: C–G and F–C, two bars, three times,
+  ending on A♭ and G. Verse 3 (55–62) is the verse riff after the break, named for its material, not
+  for the singing. Outro (73–105): a two-bar D–G vamp; 91–105 are variations of it and 106–111 the
+  ending. Lyrics are synced from the file's Vocals track; its text has no line breaks, so lines are
+  cut by timing, and the words sit in the wrong bars in places.

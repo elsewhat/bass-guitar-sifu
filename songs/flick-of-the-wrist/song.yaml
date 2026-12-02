@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=../../schemas/song.schema.json
+title: "Flick Of The Wrist"
+artist: Motorpsycho
+source: { file: "Motorpsycho-Flick Of The Wrist-11-09-2026.gp", date: 2026-11-09 }
+bassTrack: "Electric Bass (pick)"
+tempo: { note: null }
+media:
+  youtube:
+    videoId: "3Q2LeqbZFNY"
+    songsterr: { songId: 7900575, revisionId: 10308425 }
+    sync: [
+      { bar: 1, ms: 80 }, { bar: 2, ms: 2480 }, { bar: 3, ms: 4910 }, { bar: 4, ms: 7310 }, { bar: 5, ms: 9710 },
+      { bar: 6, ms: 12110 }, { bar: 7, ms: 14480 }, { bar: 8, ms: 16880 }, { bar: 9, ms: 19310 }, { bar: 10, ms: 21710 },
+      { bar: 11, ms: 24110 }, { bar: 12, ms: 26540 }, { bar: 13, ms: 29010 }, { bar: 14, ms: 31410 }, { bar: 15, ms: 33810 },
+      { bar: 16, ms: 36210 }, { bar: 17, ms: 38650 }, { bar: 18, ms: 41010 }, { bar: 19, ms: 43410 }, { bar: 20, ms: 45810 },
+      { bar: 21, ms: 48210 }, { bar: 22, ms: 50650 }, { bar: 23, ms: 53050 }, { bar: 24, ms: 55490 }, { bar: 25, ms: 57860 },
+      { bar: 26, ms: 60290 }, { bar: 27, ms: 62690 }, { bar: 28, ms: 65090 }, { bar: 29, ms: 67490 }, { bar: 30, ms: 68690 },
+      { bar: 31, ms: 71090 }, { bar: 32, ms: 73520 }, { bar: 33, ms: 75920 }, { bar: 34, ms: 78320 }, { bar: 35, ms: 80730 },
+      { bar: 36, ms: 83140 }, { bar: 37, ms: 85540 }, { bar: 38, ms: 87940 }, { bar: 39, ms: 90340 }, { bar: 40, ms: 92740 },
+      { bar: 41, ms: 95140 }, { bar: 42, ms: 97570 }, { bar: 43, ms: 99940 }, { bar: 44, ms: 102370 }, { bar: 45, ms: 104770 },
+      { bar: 46, ms: 107170 }, { bar: 47, ms: 109580 }, { bar: 48, ms: 111950 }, { bar: 49, ms: 114350 }, { bar: 50, ms: 116750 },
+      { bar: 51, ms: 117980 }, { bar: 52, ms: 120430 }, { bar: 53, ms: 122840 }, { bar: 54, ms: 125210 }, { bar: 55, ms: 127580 },
+      { bar: 56, ms: 129980 }, { bar: 57, ms: 132380 }, { bar: 58, ms: 134810 }, { bar: 59, ms: 137180 }, { bar: 60, ms: 139580 },
+      { bar: 61, ms: 141980 }, { bar: 62, ms: 144420 }, { bar: 63, ms: 146820 }, { bar: 64, ms: 149220 }, { bar: 65, ms: 151620 },
+      { bar: 66, ms: 154020 }, { bar: 67, ms: 156420 }, { bar: 68, ms: 158850 }, { bar: 69, ms: 161250 }, { bar: 70, ms: 163660 },
+      { bar: 71, ms: 166060 }, { bar: 72, ms: 168430 }, { bar: 73, ms: 170860 }, { bar: 74, ms: 173260 }, { bar: 75, ms: 175660 },
+      { bar: 76, ms: 178060 }, { bar: 77, ms: 180460 }, { bar: 78, ms: 182920 }, { bar: 79, ms: 185290 }, { bar: 80, ms: 187690 },
+      { bar: 81, ms: 190070 }, { bar: 82, ms: 192460 }, { bar: 83, ms: 194860 }, { bar: 84, ms: 197270 }, { bar: 85, ms: 199700 },
+      { bar: 86, ms: 202100 }, { bar: 87, ms: 204500 }, { bar: 88, ms: 206900 }, { bar: 89, ms: 209300 }, { bar: 90, ms: 211700 },
+      { bar: 91, ms: 214100 }, { bar: 92, ms: 216540 }, { bar: 93, ms: 218970 }, { bar: 94, ms: 221370 }, { bar: 95, ms: 223740 },
+      { bar: 96, ms: 226170 }, { bar: 97, ms: 228540 }, { bar: 98, ms: 230940 }, { bar: 99, ms: 233340 }, { bar: 100, ms: 235770 },
+      { bar: 101, ms: 238170 }, { bar: 102, ms: 240570 }, { bar: 103, ms: 242980 }, { bar: 104, ms: 245410 }, { bar: 105, ms: 247810 },
+      { bar: 106, ms: 250210 }, { bar: 107, ms: 252680 }, { bar: 108, ms: 255040 }, { bar: 109, ms: 257440 }, { bar: 110, ms: 259840 },
+      { bar: 111, ms: 262220 }, { bar: 112, ms: 264640 }, { bar: 113, ms: 267010 }, { bar: 114, ms: 269390 }, { bar: 115, ms: 271760 },
+      { bar: 116, ms: 274190 }, { bar: 117, ms: 276620 }, { bar: 118, ms: 279020 }, { bar: 119, ms: 281450 }, { bar: 120, ms: 283850 },
+      { bar: 121, ms: 286250 }, { bar: 122, ms: 288660 }, { bar: 123, ms: 291050 }, { bar: 124, ms: 293520 }, { bar: 125, ms: 295890 },
+      { bar: 126, ms: 298260 }, { bar: 127, ms: 300660 }, { bar: 128, ms: 303060 }, { bar: 129, ms: 305460 }, { bar: 130, ms: 307860 },
+      { bar: 131, ms: 310260 }, { bar: 132, ms: 312700 }, { bar: 133, ms: 315100 }, { bar: 134, ms: 317490 }, { bar: 135, ms: 319890 },
+      { bar: 136, ms: 322300 }, { bar: 137, ms: 324700 }, { bar: 138, ms: 327100 }, { bar: 139, ms: 329500 }, { bar: 140, ms: 331960 },
+      { bar: 141, ms: 334360 }, { bar: 142, ms: 336730 }, { bar: 143, ms: 339130 }, { bar: 144, ms: 341530 }, { bar: 145, ms: 343930 },
+      { bar: 146, ms: 346340 }, { bar: 147, ms: 348750 }, { bar: 148, ms: 351150 }, { bar: 149, ms: 353550 }, { bar: 150, ms: 355980 },
+      { bar: 151, ms: 358350 }, { bar: 152, ms: 360750 }, { bar: 153, ms: 363150 }, { bar: 154, ms: 365580 }, { bar: 155, ms: 367980 },
+      { bar: 156, ms: 370410 }, { bar: 157, ms: 372810 }, { bar: 158, ms: 375220 }, { bar: 159, ms: 377580 }, { bar: 160, ms: 379990 },
+      { bar: 161, ms: 382420 }, { bar: 162, ms: 384820 }, { bar: 163, ms: 387180 }, { bar: 164, ms: 389590 }, { bar: 165, ms: 391990 },
+      { bar: 166, ms: 394390 }, { bar: 167, ms: 396820 }, { bar: 168, ms: 399220 }, { bar: 169, ms: 401600 }, { bar: 170, ms: 404030 },
+      { bar: 171, ms: 406400 }, { bar: 172, ms: 408830 }, { bar: 173, ms: 411230 }, { bar: 174, ms: 413630 }, { bar: 175, ms: 416030 },
+      { bar: 176, ms: 418430 }, { bar: 177, ms: 420830 }, { bar: 178, ms: 423260 }, { bar: 179, ms: 425660 }, { bar: 180, ms: 428100 },
+      { bar: 181, ms: 430500 }, { bar: 182, ms: 432870 }, { bar: 183, ms: 435270 }, { bar: 184, ms: 437670 }, { bar: 185, ms: 440070 },
+      { bar: 186, ms: 442470 }, { bar: 187, ms: 444870 }, { bar: 188, ms: 447270 }, { bar: 189, ms: 449670 }, { bar: 190, ms: 452100 },
+      { bar: 191, ms: 454510 }, { bar: 192, ms: 456910 }, { bar: 193, ms: 459280 }, { bar: 194, ms: 461680 }, { bar: 195, ms: 464080 },
+      { bar: 196, ms: 466440 }, { bar: 197, ms: 468810 }, { bar: 198, ms: 471210 }, { bar: 199, ms: 473640 }, { bar: 200, ms: 476010 },
+      { bar: 201, ms: 478410 }, { bar: 202, ms: 480860 }, { bar: 203, ms: 483280 }, { bar: 204, ms: 485680 }, { bar: 205, ms: 488080 },
+      { bar: 206, ms: 490520 }, { bar: 207, ms: 492880 }, { bar: 208, ms: 495290 }, { bar: 209, ms: 497720 }, { bar: 210, ms: 500120 },
+      { bar: 211, ms: 502520 }, { bar: 212, ms: 504920 }, { bar: 213, ms: 507330 }, { bar: 214, ms: 509730 }, { bar: 215, ms: 512130 },
+      { bar: 216, ms: 514530 }, { bar: 217, ms: 516930 }, { bar: 218, ms: 519330 }, { bar: 219, ms: 521730 }, { bar: 220, ms: 524060 },
+      ]
+cover: { album: "Starmelt E.P.", itunesId: 1736131956 }
+chunks:
+  - { name: Intro a, bars: [1, 4] }
+  - { name: Intro b, bars: [5, 8] }
+  - { name: Riff, bars: [9, 10] }
+  - { name: Riff repeat, bars: [11, 12] }
+  - { name: Verse 1 a, bars: [13, 16] }
+  - { name: Verse 1 b, bars: [17, 20] }
+  - { name: Chorus 1 a, bars: [21, 24] }
+  - { name: Chorus 1 b, bars: [25, 29] }
+  - { name: Link, bars: [30, 33] }
+  - { name: Verse 2 a, bars: [34, 37] }
+  - { name: Verse 2 b, bars: [38, 41] }
+  - { name: Chorus 2 a, bars: [42, 45] }
+  - { name: Chorus 2 b, bars: [46, 50] }
+  - { name: Link a, bars: [51, 54] }
+  - { name: Link b, bars: [55, 58] }
+  - { name: Bridge a, bars: [59, 62] }
+  - { name: Bridge b, bars: [63, 66] }
+  - { name: Jam, bars: [67, 68] }
+  - { name: Jam ×8, bars: [69, 84] }
+  - { name: Jam ×4, bars: [85, 92] }
+  - { name: Jam (E pedal), bars: [93, 96] }
+  - { name: Jam ×4, bars: [97, 104] }
+  - { name: Jam climb, bars: [105, 106] }
+  - { name: Jam ×8, bars: [107, 122] }
+  - { name: Jam ×7, bars: [123, 136] }
+  - { name: Jam climb, bars: [137, 138] }
+  - { name: Jam ×4, bars: [139, 146] }
+  - { name: Jam (sparse) ×3, bars: [147, 152] }
+  - { name: Jam climb, bars: [153, 154] }
+  - { name: Jam ×7, bars: [155, 168] }
+  - { name: Jam (eighths), bars: [169, 170] }
+  - { name: Jam (eighths) ×3, bars: [171, 176] }
+  - { name: Jam climb, bars: [177, 178] }
+  - { name: Jam (eighths) ×3, bars: [179, 184] }
+  - { name: Jam end, bars: [185, 186] }
+  - { name: Breakdown a, bars: [187, 190] }
+  - { name: Breakdown b, bars: [191, 196] }
+  - { name: Reprise, bars: [201, 202] }
+  - { name: Reprise ×2, bars: [203, 206] }
+  - { name: Reprise climb, bars: [207, 208] }
+  - { name: Outro a, bars: [209, 212] }
+  - { name: Outro b, bars: [213, 216] }
+  - { name: Ending, bars: [217, 220] }
+fingeringOverrides: []
+notes: >-
+  Standard tuning, 100 BPM, 4/4 with bars 29 and 50 in 2/4, 220 bars (8:46). Tacet: 197–200. The tab
+  is the owner's unpublished Songsterr tab (song 7900575, revision 10308425); its track names are
+  those of Songsterr's AI-generated tabs, so treat it as one: Songsterr's points for such tabs can
+  sit a quarter or an eighth note late (ADR-0029), check the tab ring against the bass by ear. The
+  tab is not public, so its meta could not be read; the video list was read from Songsterr in a
+  browser and a temporary preload answered fetch-video's Songsterr requests with it (the API refuses
+  scripts), so the alignment and --write are the script's own. Video: "Flick Of The Wrist" by
+  Motorpsycho - Topic (3Q2LeqbZFNY), the tab's default and the one the owner named; 220 anchors for
+  220 bars, bar 1 at 0:00.08, at most 0.85 s from the tempo map (bar 213, in the outro). Topic
+  uploads are sometimes blocked in Norway. The cover is the Starmelt E.P. (1997), the only release
+  iTunes lists with the song. No section markers; names follow the bass. The song is a two-bar riff,
+  E–B then C–G–C–B–A–G. Chorus: C and D–E–C. Bridge (59–66): C, A, E, then C, A, D. Jam (67–186) is
+  60 rounds of the riff, split where the bass changes: an E pedal (93–96), climbs C–D–E–F♯ (105–106,
+  137–138, 153–154, 177–178), a sparser stretch (147–152) and straight eighths (169–184). Breakdown
+  (187–196) is held notes with rests; 194–196 hold the last one. Lyrics are synced from the file's
+  Vocals track; its text has no line breaks, so lines are cut by timing, and the words sit in the
+  wrong bars in places.
