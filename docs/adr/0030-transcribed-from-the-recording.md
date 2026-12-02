@@ -63,7 +63,16 @@ Checks:
 | Main riffs of You Lied, Black to Comm, The Other Other Fool, The Wheel across their repeats | one reading per riff after voting |
 | The scripts in the repository, run on the saved slot features | the six scores, anchors and chunk lists again, byte for byte |
 | Build, unit tests, Playwright | 39 songs, 228 tests, 19 tests; the six videos load in the app |
-| By ear | not done |
+| By ear | Vortex Surfer (Live) by the owner, 2026-12-02: bars 1–116 and the break corrected (above); the rest not done |
+
+**Corrections by hand (added 2026-12-02).** The owner corrected Vortex Surfer (Live) by ear: the first part (bars 1–116) is played in eighth notes, and the break (bars 163–179) is not empty. The slot features were gone, so the score was edited: `read-score.ts` turns a `score.gp` written by `write-score.ts` back into its `notes.json` (the round trip gives the same file, byte for byte), and `dump-bars.ts` prints any Guitar Pro file bar by bar. The song's `notes` and a `hand` entry in its decision file say which bars were changed.
+
+What measuring the break again showed (the recording fetched with the owner's permission, deleted afterwards; no Demucs, the mix only):
+
+- **The lowest voice was the wrong question there.** The first reading found nothing below 80 Hz in bars 165–179 and wrote rests. Two instruments play, both above 120 Hz.
+- **The stereo picture separates them.** Per eighth note, every spectral peak has a left-right level difference (`pan.py`). One voice sits 9 to 15 dB to the left, the other 6 to 12 dB to the right, each with its own partials. Subtracting the channels with the right factor cancels one voice (`voice.py`); what is left is one clean note per eighth, and its rise at the start of the eighth tells a struck note (5 to 15 dB) from a ringing one (under 2 dB).
+- **Which voice is the bass guitar it does not say.** The bass of the loud part is exactly in the middle, with all its partials (the B that rings through bars 163–164). Neither voice of the break is. The left voice is the one that plays the pedal of bars 1–116 and is the lower of the two; it is written as the bass, and the owner hears it as the bass (2026-12-02). The right voice is in the song's `notes`.
+- **Bars 163–164** were sixteen struck eighths. The level below 110 Hz falls evenly by 24 dB over them and no eighth has an onset: one B, held.
 
 ## Consequences
 
@@ -72,7 +81,7 @@ Checks:
   - Riffs that repeat come out the same each time. Small variations and fills are smoothed away.
   - Rhythm is quantised to eighth notes (sixteenths in You Lied). Held notes and struck notes are told apart by onset strength, which is the weakest part.
   - Improvised stretches are rough: the jam in Super/Wheel, the ending of You Lied, the long build of the K9 Suite, which is written as C in eighth notes.
-  - The lowest voice is not always the bass. In The Other Other Fool nothing sounds below the open D string. In the first four minutes of Vortex Surfer (Live) it is the guitar, written as whole notes.
+  - The lowest voice is not always the bass. In The Other Other Fool nothing sounds below the open D string. In the first four minutes of Vortex Surfer (Live) it is the guitar, written as whole notes (eighth notes since 2026-12-02).
   - Some odd bars (7/8, 9/8, 2/4) follow the band; some may be the tracker's doing.
 - A score cannot be rebuilt without the recording. The per-song decisions are in the repository; the features computed from the audio are not.
 - The repository now has Python tools that no test covers and that need a GPU-sized install to run from the start.

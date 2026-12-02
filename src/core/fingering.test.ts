@@ -135,4 +135,30 @@ describe('solveFingering', () => {
     // Guide finger: the pinned middle finger slides up the E string.
     expect(show(out)).toEqual(['E3 f2 p2', 'E3 f2 p2', 'E5 f2 p4', 'E5 f2 p4']);
   });
+
+  describe('strings of the sidecar (ADR-0038)', () => {
+    // The Golden Core, bars 16–21: on the second string D♯ at fret 7, F♯ at fret 10 and B at fret 3, eight each.
+    const E_FLAT = [27, 32, 37, 42];
+    const phrase = (): BeatEvent[] => events([...Array(8).fill([A, 7]), ...Array(8).fill([A, 10]), ...Array(8).fill([A, 3])] as Spec[], E_FLAT);
+    const strings = (evts: BeatEvent[], bar: number) => [...new Set(evts.filter((e) => e.bar === bar).flatMap((e) => e.notes.map((n) => `${n.string}/${n.fret}`)))];
+
+    it('moves a note to an open string, and not when the string is unused', () => {
+      expect(strings(solveFingering(phrase(), { tuning: E_FLAT, maxFret: 14 }), 2)).toEqual(['3/0']);
+      expect(strings(solveFingering(phrase(), { tuning: E_FLAT, maxFret: 14, unusedStrings: [3] }), 2)).toEqual(['1/10']);
+    });
+
+    it('keeps a note on an unused string when no other string has it', () => {
+      const out = solveFingering(events([[G, 12], [G, 12]]), { tuning: E_STANDARD, maxFret: 14, unusedStrings: [3] });
+      expect(out[0]!.notes[0]).toMatchObject({ string: 3, fret: 12 });
+    });
+
+    it('places the notes of a range of bars on a string, also an unused one', () => {
+      const opts = { tuning: E_FLAT, maxFret: 14, unusedStrings: [2, 3] };
+      const out = solveFingering(phrase(), { ...opts, placements: [{ bars: [2, 2], string: 2 }] });
+      expect([strings(out, 1), strings(out, 2)]).toEqual([['1/7'], ['2/5']]);
+      // With a pitch, only that pitch is placed.
+      const other = solveFingering(phrase(), { ...opts, placements: [{ bars: [1, 2], string: 2, pitch: 39 }] });
+      expect([strings(other, 1), strings(other, 2)]).toEqual([['2/2'], ['1/10']]);
+    });
+  });
 });

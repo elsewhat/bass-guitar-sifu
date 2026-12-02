@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
-import type { FingeringOverride } from '../../src/core/fingering';
+import type { FingeringOverride, Placement } from '../../src/core/fingering';
 import type { SyncAnchor } from '../../src/core/sync';
 
 export interface Sidecar {
@@ -20,6 +20,7 @@ export interface Sidecar {
   cover?: { album: string; itunesId?: number };
   chunks: { name: string; bars: [number, number] }[];
   fingeringOverrides?: FingeringOverride[];
+  strings?: { unused?: number[]; place?: Placement[] };
   lyrics?: { source?: 'score' | 'text' | 'none'; track?: string | number; text?: string };
   notes?: string;
 }

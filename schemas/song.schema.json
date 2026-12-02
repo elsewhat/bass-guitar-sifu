@@ -104,6 +104,33 @@
         }
       }
     },
+    "strings": {
+      "description": "Where on the neck the part is played, for the fingering solver (ADR-0038). 0 = lowest string.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unused": {
+          "description": "Strings the part is not played on. A note that exists on no other string stays.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 0, "maximum": 5 }
+        },
+        "place": {
+          "description": "In these bars a pitch is played on this string. Without `pitch`: every note the string has.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["bars", "string"],
+            "additionalProperties": false,
+            "properties": {
+              "bars": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2, "description": "First and last bar, inclusive. Played bars (ADR-0023)." },
+              "string": { "type": "integer", "minimum": 0, "maximum": 5 },
+              "pitch": { "type": "integer", "minimum": 0, "maximum": 127, "description": "MIDI pitch (E1 = 28)." }
+            }
+          }
+        }
+      }
+    },
     "lyrics": {
       "description": "Lyrics (ADR-0024). By default the vocal track of score.gp gives synced lyrics, else `text` gives unsynced ones.",
       "type": "object",

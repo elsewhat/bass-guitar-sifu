@@ -51,6 +51,20 @@ Sizes and times to expect: about 1 MB of audio per minute, PyTorch with CUDA abo
 
 Steps 8 to 10 need only the files written in steps 4 to 6, not the audio.
 
+## Correcting a score by hand
+
+When the owner corrects a transcription, or a part has to be read again, the slot features are usually gone. The score itself can be edited:
+
+1. `npx tsx scripts/transcribe/read-score.ts songs/<slug>/score.gp <dir>/notes.json`: the score as `notes.json` again. `write-score.ts` on the unchanged file gives the same `score.gp`, byte for byte.
+2. Change the bars in `notes.json` (a small script is easiest) and run `write-score.ts`.
+3. `npx tsx scripts/transcribe/dump-bars.ts <file.gp> <from bar> <to bar>` prints the notes of every track bar by bar: the result, or another copy's tab for comparison.
+4. Say in the song's `notes` and in a `hand` entry of `songs/<slug>.json` which bars were changed: `transcribe.py` no longer writes them.
+
+Two tools read a stretch of the recording without Demucs, from `mix.wav` and the bar starts in `song.yaml` (Python with numpy and scipy only):
+
+- `python pan.py <mix.wav> <song.yaml> <from bar> <to bar>`: per eighth note, the spectral peaks with their left-right difference. Instruments that play at the same time sit at different values.
+- `python voice.py <mix.wav> <song.yaml> <from bar> <to bar> <left|right> [dB]`: one of two panned voices with the other cancelled, per eighth note: its pitches and whether the note is struck or rings on.
+
 ## What the transcriber does and does not do
 
 - It reads the **lowest voice** of the bass and "other" stems together, because Demucs files a distorted bass under either. Where the bass rests it reads the guitar.

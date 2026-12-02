@@ -53,6 +53,15 @@ export interface FingeringOptions {
   tuning: number[]; // lowest string first
   maxFret: number; // highest fret the solver may use
   overrides?: FingeringOverride[];
+  unusedStrings?: number[]; // strings the part is not played on (0 = lowest); a pitch that exists nowhere else stays
+  placements?: Placement[];
+}
+
+/** In these bars the pitch (or, without one, every pitch the string has) is played on this string. */
+export interface Placement {
+  bars: [number, number];
+  string: number;
+  pitch?: number;
 }
 
 interface Assign {
@@ -220,13 +229,26 @@ function buildNodes(events: BeatEvent[], overrides: FingeringOverride[]): Node[]
 function candidates(node: Node, opts: FingeringOptions): State[] {
   const { tuning, maxFret } = opts;
   // Alternatives per pitch: every (string, fret) that sounds it, or only the source tab for a note that rings with others.
-  const alts: { string: number; fret: number }[][] = node.pitches.map((pitch) =>
-    tuning.flatMap((open, string) => {
+  // An unused string or a placement narrows them, unless nothing would be left.
+  const bar = node.events[0]!.bar;
+  const placed = (opts.placements ?? []).filter((r) => bar >= r.bars[0] && bar <= r.bars[1]);
+  const unused = opts.unusedStrings ?? [];
+  const alts: { string: number; fret: number }[][] = node.pitches.map((pitch) => {
+    let list = tuning.flatMap((open, string) => {
       const fret = pitch - open;
       const keep = node.keep.get(pitch);
       return fret >= 0 && fret <= maxFret && (!keep || keep.has(`${string}/${fret}`)) ? [{ string, fret }] : [];
-    }),
-  );
+    });
+    const narrow = (ok: (string: number) => boolean) => {
+      const left = list.filter((c) => ok(c.string));
+      if (left.length > 0) list = left;
+    };
+    // A placement wins over an unused string: the string is then used in those bars only.
+    const rule = placed.find((r) => r.pitch === pitch) ?? placed.find((r) => r.pitch === undefined);
+    if (rule && list.some((c) => c.string === rule.string)) narrow((string) => string === rule.string);
+    else narrow((string) => !unused.includes(string));
+    return list;
+  });
   // Source tab positions per pitch in this node (for the retab cost).
   const sources = node.pitches.map(
     (pitch) =>

@@ -9,6 +9,7 @@
   "artist": "Motorpsycho",
   "album": "Roadwork Vol. 1",
   "trackName": "Electric Bass (transcribed)",
+  "hand": "Bars 1-116 and 163-179 of score.gp were rewritten by hand on 2026-12-02 (read-score.ts, write-score.ts; see the notes in song.yaml). The whole and tacet entries below are what transcribe.py wrote before that.",
   "tuning": [28, 33, 38, 43],
   "spq": 2,
   "start": 0,

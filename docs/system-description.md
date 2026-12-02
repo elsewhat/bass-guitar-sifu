@@ -276,6 +276,10 @@ media:
 chunks:                               # required; the build does not invent chunks
   - { name: Riff A, bars: [130, 133] }
 fingeringOverrides: []                # { bar, tick, string?, fret?, finger? }
+strings:                              # optional (ADR-0038); 0 = lowest string
+  unused: [3]                         # strings the part is not played on
+  place:                              # in these bars the notes are played on this string
+    - { bars: [37, 40], string: 2 }   # optional pitch (MIDI): only that pitch
 lyrics:                               # optional (ADR-0024)
   source: score                       # score | text | none (default: score if it has lyrics, else text)
   track: 0                            # vocal track name or index (default: most sung syllables)
@@ -318,6 +322,7 @@ Dynamic programming over the note sequence of the playable range (not per chunk,
 - Repeated identical notes keep the same fingering.
 - Output: finger, position, `retabFrom` when the chosen string/fret differs from the file.
 - Sidecar `fingeringOverrides` pins individual notes and the solver plans around them.
+- Sidecar `strings` says where the part is played, for its tone (ADR-0038): `unused` removes strings, `place` puts the notes of a range of bars on one string. A placement wins over `unused`. The Golden Core uses both: no F♯ string, and the C♯ string only for the verse figure.
 
 The pseudo code and cost values are in ADR-0007. The fingering for Vortex Surfer bars 130–176 in `reference/vortex-surfer-chunks.json` (revised 2026-09-29 for the beginner rules) is the expected result for tests.
 

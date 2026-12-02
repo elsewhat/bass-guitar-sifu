@@ -97,6 +97,10 @@ chunks:
   - { name: Descent a, bars: [155, 158] }
   - { name: Descent b, bars: [159, 162] }
   - { name: Descent c, bars: [163, 164] }
+  - { name: Break a, bars: [165, 168] }
+  - { name: Break b, bars: [169, 172] }
+  - { name: Break a, bars: [173, 176] }
+  - { name: Break c, bars: [177, 179] }
   - { name: Return a, bars: [180, 183] }
   - { name: Return b, bars: [184, 187] }
   - { name: Return a, bars: [188, 191] }
@@ -107,7 +111,8 @@ chunks:
   - { name: Half-step, bars: [208, 211] }
   - { name: Half-step ×2, bars: [212, 219] }
   - { name: Outro, bars: [220, 224] }
-fingeringOverrides: []
+fingeringOverrides:
+  - { bar: 163, tick: 0, string: 1, fret: 2, finger: 1 }
 notes: >-
   A further copy of Vortex Surfer (ADR-0029): the live take on Roadwork Vol. 1 (live in Europe
   1998), track 7, the upload "Vortex Surfer (Live)" by Motorpsycho - Topic (rFqaa8PWC_I). The others
@@ -118,18 +123,29 @@ notes: >-
   tracked in the recording.
   The song: 224 bars, standard tuning, the same chord order as the studio take. Bars 1–116 (to
   4:11): as in the studio take nothing sounds below 80 Hz, so there is no bass line of its own; the
-  lowest voice is written as one whole note per bar at the pitch it sounds (B, A, E, G on the D and
-  G strings). That is an arrangement, as in vortex-surfer-from-the-start, and it has that copy's
-  root in every bar: B B A A E E E E six times (2–49), G G A A B B B B G G A A and eight bars of B
+  lowest voice is written at the pitch it sounds (B, A, E, G on the D and G strings), in eighth
+  notes (owner, 2026-12-02; one whole note per bar before that). That is an arrangement, as in
+  vortex-surfer-from-the-start, and it has that copy's root in every bar: B B A A E E E E six times (2–49), G G A A B B B B G G A A and eight bars of B
   (50–69), four more cycles (70–101), G G A A B B B B G G and five bars of A (102–116).
   From bar 117 (4:11) the bass plays the root in eighth notes, two bars per root, as in the studio
   tab from its bar 130: Riff A 117–128 (B♭ G D D three times), Climb 129–134 (B♭ C B B A A), E pedal
-  135–146, Descent 147–164, a break without bass 165–179, Return 180–195, Rise 196–207, Half-step
+  135–146, Descent 147–164, the Break 165–179 (below), Return 180–195, Rise 196–207, Half-step
   208–219, Outro 220–224 (B♭, G, then D held). The chunk names are those of songs/vortex-surfer; the
   bar numbers are 13 lower here up to the break.
   Bar lines: bar 1 is a quarter-note pickup, bar 116 is 3/4 and bar 179 is 2/4. The band comes in
   after both stops without counting, so the grid jumps there. The recording goes on to 9:14 with
   feedback; the score ends at 8:00.
+  The Break (owner, 2026-12-02: bass and guitar play here, from bar 163; measured again in the
+  recording that day). Bar 163: the bass strikes one B and lets it ring through 164; it fades and is
+  gone early in 165. From 164 two voices play eighth notes, one on each side of the stereo picture,
+  and nothing sounds below 120 Hz. The voice on the left is the one that plays the B, A, E pedal of
+  bars 1–116; it is the lower one and is written as the bass: F♯ F♯ G G E E B B (165–172), F♯ F♯ G G
+  (173–176), the seventh eighth of 166 and 174 an E, then E E E A A A D in 177 with the D held
+  through 178, and a rest in the 2/4 bar 179. The voice on the right is not written: B then D in
+  164, D, C♯ C♯ (slid up to), D D, A then B, B, D D, C♯, B, D, F♯, B B. Tabbed at the 9th fret (E 9,
+  F♯ 11, G 12 on the G string, B at 9 on the D string), A and D at frets 14 and 19 of the G string.
+  Which of the two voices is the bass guitar the analysis cannot say: the loud bass is in the
+  middle of the picture, neither voice is. The owner hears the left voice as the bass (2026-12-02).
   Every eighth note in the loud part is written as struck; the root of each bar was read from the
   recording and agrees with the studio tab's order everywhere. Rhythmic variations are not written.
   Strings (owner, 2026-10-13): the loud part is tabbed as vortex-surfer-from-the-start shows it. D
@@ -138,8 +154,12 @@ notes: >-
   (149–150, 157–158) and in the first A of the last Rise (198–199). These are the place entries in
   scripts/transcribe/songs/vortex-surfer-live.json. String, fret, finger and position now agree with
   that copy in every bar the two share; the rhythm is still the live take's (eighth notes in
-  163–164 and 220–221, D struck in each of 222–224).
+  220–221, D struck in each of 222–224). Bars 1–116 and 163–179 were changed by hand on 2026-12-02
+  (read-score.ts, write-score.ts); transcribe.py would not write them this way. The held B of 163–164
+  is kept on the A string, as in the studio tab, by a fingering override.
   YouTube: the sync anchors are the bar starts measured in the recording (ADR-0029). Do not run
   fetch-video --write for this song.
-  To check by ear: the tab ring on the first B♭ at 4:11 and on the first B after the break at 6:25,
-  and whether you want the first four minutes at all.
+  To check by ear: the tab ring on the first B♭ at 4:11 and on the first B after the break at 6:25;
+  in the Break, the E on the seventh eighth of
+  166 and 174, and whether E, A, D in 177 are fretted or the harmonics at the 5th fret of the E, A
+  and D strings (they are those pitches and ring on).

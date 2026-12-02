@@ -116,6 +116,8 @@ const fingered = solveFingering(events, {
   tuning,
   maxFret: Math.min(24, Math.max(0, ...plucked.map((n) => n.fret)) + 2),
   overrides: sidecar?.fingeringOverrides ?? [],
+  unusedStrings: sidecar?.strings?.unused,
+  placements: sidecar?.strings?.place,
 });
 for (const c of draftChunks(bars, events)) {
   const pos = chunkPositions(fingered, c.bars);

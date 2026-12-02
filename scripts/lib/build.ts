@@ -75,7 +75,17 @@ export function buildSong(slug: string, imported: ImportedSong, sidecar: Sidecar
     }
   }
   const sourceMaxFret = maxFret(imported.events);
-  const events = solveFingering(imported.events, { tuning, maxFret: Math.min(24, sourceMaxFret + 2), overrides });
+  const unusedStrings = sidecar.strings?.unused ?? [];
+  const placements = sidecar.strings?.place ?? [];
+  for (const s of [...unusedStrings, ...placements.map((p) => p.string)]) {
+    if (s >= tuning.length) throw new Error(`strings: the bass has no string ${s} (0 = lowest, ${tuning.length - 1} = highest)`);
+  }
+  const events = solveFingering(imported.events, { tuning, maxFret: Math.min(24, sourceMaxFret + 2), overrides, unusedStrings, placements });
+  for (const s of unusedStrings) {
+    const placed = (bar: number) => placements.some((p) => p.string === s && bar >= p.bars[0] && bar <= p.bars[1]);
+    const bars = [...new Set(events.filter((e) => !placed(e.bar) && e.notes.some((n) => n.string === s)).map((e) => e.bar))];
+    if (bars.length) warnings.push(`strings.unused: string ${s} is still played in bar ${bars.slice(0, 8).join(', ')}${bars.length > 8 ? ', …' : ''} (the notes exist on no other string)`);
+  }
 
   const chunks: Chunk[] = sidecar.chunks.map((c, i) => ({
     id: i + 1,

@@ -97,13 +97,21 @@ chunks:
   - { name: Peak end, bars: [197, 203] }
   - { name: C♯ cycle ×2, bars: [211, 226] }
   - { name: Turn, bars: [227, 228] }
-  - { name: Peak (stops), bars: [229, 236] }
+  - { name: Peak a, bars: [229, 236] }
   - { name: Peak c, bars: [237, 243] }
   - { name: Break, bars: [244, 250] }
   - { name: Finale, bars: [251, 258] }
   - { name: Theme a, bars: [259, 266] }
   - { name: Ending, bars: [267, 273] }
 fingeringOverrides: []
+strings:
+  unused: [2, 3]
+  place:
+    - { bars: [37, 40], string: 2 }
+    - { bars: [45, 49], string: 2 }
+    - { bars: [70, 73], string: 2 }
+    - { bars: [78, 82], string: 2 }
+    - { bars: [123, 130], string: 1 }
 notes: >-
   E♭ standard (E♭ A♭ C♯ F♯), 87 BPM, 4/4, 276 bars (12:41). Tacet: 1–9, 204–210, 274–276. Nearly
   every note is an eighth: eight to the bar on one pitch. The tab is the owner's unpublished
@@ -115,10 +123,17 @@ notes: >-
   alignment and --write are the script's own. Video: "The Golden Core" by Motorpsycho - Topic
   (-AGIPxgahMM), the tab's default and the one the owner named; 276 anchors for 276 bars, bar 1 at
   0:00.41, at most 0.99 s from the tempo map (bar 274). Topic uploads are sometimes blocked in
-  Norway. The fingering solver re-tabs 286 notes, most of them F♯ from the 10th fret of the A♭
-  string to the open F♯ string; no overrides were added. No section markers; names follow the bass.
+  Norway. Strings (owner, 2026-12-02, ADR-0038): the F♯ string is not used, its tone does not match
+  the part (the solver had moved 286 F♯ from the 10th fret of the A♭ string to the open F♯ string).
+  The E♭ and A♭ strings carry the song; the C♯ string is used only for the verse figure (37–40,
+  45–49, 70–73, 78–82), which the tab had on the A♭ string, frets 9–14, in 46–48 and 79–81. Bars
+  123–130 are placed on the A♭ string: the solver chose frets 10 and 13 of the E♭ string. No
+  overrides were added. No section markers; names follow the bass.
   Theme a: F♯ four bars, B two, E two. Theme b: F♯ four bars, E two, E♭ two. Verse: C♯, C♯, B, E♭,
   then the A♭–F♯–F figure and B♭. C♯ cycle (115–162, 211–226): C♯, A♭, E, F♯, two bars each. Peak
-  (165–203, 229–243): F♯ and A♭ against E♭ and E, 8 bars a round; 229–232 are single hits. Break
+  (165–203, 229–243): F♯ and A♭ against E♭ and E, 8 bars a round. The tab had one whole note in each of
+  bars 229–231 (F♯, F♯, A♭); the owner corrected them (2026-12-02) to eight eighths, like the bars
+  around them: score.gp differs from the Songsterr file in these three bass bars only, and they
+  were not checked against the recording. Break
   (244–250) holds notes over rests. Lyrics are synced from the file's Vocals track; its text has no
   line breaks, so lines are cut by timing, and the words sit in the wrong bars in places.

@@ -154,6 +154,8 @@ Look at the re-tabs, the shifts of 3+ frets, and `pos`/`shifts` per chunk in "Ch
 
 An override is `{ bar, tick, string, fret, finger }` with `tick` from the report's re-tab and shift lines (offset from bar start at 960 per quarter) and `string` 0 = lowest. Rebuild and re-inspect after adding overrides. Most songs need none.
 
+Where the choice is about a string and not a note, use `strings` instead (ADR-0038): `unused: [3]` when the part is not played on a string (the solver likes open strings, also where a thin open string does not match the tone of the part), and `place: [{ bars: [from, to], string, pitch? }]` to put the notes of a range of bars on one string. A placement wins over `unused`. Say why in `notes`.
+
 ## 9. Check and summarise
 
 ```bash
