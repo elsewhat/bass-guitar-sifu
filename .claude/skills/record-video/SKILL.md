@@ -53,11 +53,27 @@ With `ffprobe`: the picture is 3840 × 2160, and picture and sound are the same 
 
 ## Failures seen
 
-- **YouTube player error 5** at 0:43 to 0:45, about one recording in ten. Not explained. Record the song again.
+- **YouTube player error 5** at 0:43 to 0:45, about one recording in ten. Not explained. Record the song again. When every take stops this way (2026-12-09), record in the owner's own browser, below.
 - **An SSL or network error** before the recording starts. Record the song again.
 - **1920 × 1080 files:** the monitor was in its FHD mode. The owner switches it back.
 
 To record the failed songs, delete the `(incomplete)` files and run the same batch again: `--skip-existing` skips the good ones.
+
+## In the owner's own browser (ADR-0040)
+
+When YouTube stops every take in the script's Chrome, add `--own-browser`:
+
+```bash
+npm run record-video -- <slug> --own-browser --dir "E:\sifu-videos\new" --size 3840x2160
+```
+
+- The script opens `http://localhost:4174/?song=<slug>&record=1` in the default browser and waits up to 15 minutes. Run it in the background and tell the owner what to do:
+  1. Click the page when it says so. It goes full screen.
+  2. Press Space at the beep, a few seconds later.
+  3. Leave the mouse and the keyboard alone until the page says the recording is done. No other sound in the browser meanwhile.
+- The owner must be at the PC for each song: there is no unattended batch.
+- Test first with `--seconds 70`: it shows whether YouTube plays past 0:45.
+- The checks of a file are the same. `(the page left full screen)` or `(the page stopped answering)` in the log: the take is spoilt, record again.
 
 ## Finish
 

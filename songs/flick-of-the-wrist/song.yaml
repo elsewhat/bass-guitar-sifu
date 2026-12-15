@@ -83,7 +83,7 @@ chunks:
   - { name: Jam ×7, bars: [123, 136] }
   - { name: Jam climb, bars: [137, 138] }
   - { name: Jam ×4, bars: [139, 146] }
-  - { name: Jam (sparse) ×3, bars: [147, 152] }
+  - { name: Jam ×3, bars: [147, 152] }
   - { name: Jam climb, bars: [153, 154] }
   - { name: Jam ×7, bars: [155, 168] }
   - { name: Jam (eighths), bars: [169, 170] }
@@ -100,6 +100,43 @@ chunks:
   - { name: Outro b, bars: [213, 216] }
   - { name: Ending, bars: [217, 220] }
 fingeringOverrides: []
+# The words are the published lyrics, pasted by the owner on 2026-12-08; the vocal track times
+# them (ADR-0039). `[bar N.B]` above a line says where that line starts.
+lyrics:
+  source: aligned
+  text: |
+    He didn't wonder
+    all the time he knew
+    it was the wrong thing
+    but the best that he could do
+
+    another hand out
+    another flick of the wrist
+    another love song
+    11th on the list
+
+    he didn't look back
+    ahead's the only way
+    still it feels like dying a little
+    day by day
+
+    another pick up
+    another lonely heart to break
+    another sad girl
+    [bar 48.4]
+    11th on the list
+
+    It's such a boost to the ego,man!
+    [bar 63.3]
+    and such a bite to the feeding hand ;
+    she'll never belive you again....
+strings:
+  place:
+    - { bars: [1, 208], string: 1, pitch: 35 }   # B: A string fret 2, not E string fret 7
+    - { bars: [1, 208], string: 1, pitch: 36 }   # C: A string fret 3, not E string fret 8
+    - { bars: [1, 208], string: 2, pitch: 40 }   # E: D string fret 2, not A string fret 7
+    - { bars: [1, 208], string: 2, pitch: 42 }   # F sharp: D string fret 4, not A string fret 9
+    - { bars: [138, 138], string: 3, pitch: 45 } # the A that ends the climb: G string fret 2, not A string fret 12
 notes: >-
   Standard tuning, 100 BPM, 4/4 with bars 29 and 50 in 2/4, 220 bars (8:46). Tacet: 197–200. The tab
   is the owner's unpublished Songsterr tab (song 7900575, revision 10308425); its track names are
@@ -115,6 +152,29 @@ notes: >-
   E–B then C–G–C–B–A–G. Chorus: C and D–E–C. Bridge (59–66): C, A, E, then C, A, D. Jam (67–186) is
   60 rounds of the riff, split where the bass changes: an E pedal (93–96), climbs C–D–E–F♯ (105–106,
   137–138, 153–154, 177–178), a sparser stretch (147–152) and straight eighths (169–184). Breakdown
-  (187–196) is held notes with rests; 194–196 hold the last one. Lyrics are synced from the file's
-  Vocals track; its text has no line breaks, so lines are cut by timing, and the words sit in the
-  wrong bars in places.
+  (187–196) is held notes with rests; 194–196 hold the last one. Lyrics (ADR-0039): the file's
+  Vocals track has no line breaks and some wrong words, so `lyrics.source: aligned` takes the
+  words and lines from `lyrics.text` (the published lyrics, pasted by the owner on 2026-12-08)
+  and the times from the vocal track: 80 of the 89 words have a sung word, 9 are placed between
+  their neighbours, and 8 sung words are left out, 4 of them in bar 70, which the published
+  lyrics do not have. Two lines are marked by hand: the last line of the second chorus at bar
+  48.4 (the track sings one word of it; the place is taken from the first chorus, 21 bars
+  earlier) and the middle line of the bridge at 63.3 (its first word was aligned with a word at
+  60.4). Not heard against the recording.
+  Strings (ADR-0038): the tab writes the same pitches in two places, frets 0–5
+  (E0, A2, D2, A3) and frets 7–10 (E7, A7, E8, A9), and changes between them inside the riff, for
+  example E8 to E3 in bar 10. The owner (2026-12-07): the low form plays well, the others are too
+  hard to shift to. So in bars 1–208 B and C are placed on the A string and E and F♯ on the D
+  string: nothing is above fret 5 there. Bars 209–220 keep the tab, in seventh position, which
+  leads into the high outro line. Corrected by hand (2026-12-08): the owner hears the riff as bars
+  9–10 have it (E E, rest, a sixteenth B before beat 3, E E, rest, B; then C C, rest, G C B A G)
+  wherever the tab had a variant of that form, so score.gp was edited: the bass of bars 13, 15, 17,
+  19, 34, 36, 38, 40, 147, 149 and 151 has the beats of bar 9, and bars 14, 35, 39, 148, 150 and
+  152 those of bar 10. The tab had one E instead of two in bars 17, 34 and 38, and the B as an
+  eighth note in the others. The owner then asked for the same in the jam and the reprise, where the tab had the riff in
+  straight eighths without rests (E E E B E E E B, then C C C G C B A G): bars 69–91, 97–145 and
+  153–167 (odd) and 201–207 (odd) have the beats of bar 9, except 93, 95, 157 and 159; bars 68–104,
+  108–136, 140–146, 156, 162–168 and 202–206 (even) those of bar 10. So the "sparser stretch"
+  (147–152) above is no longer different from the rest of the jam. Not changed: the turnarounds
+  (16, 20, 37, 41), the E pedal (93, 95), the climbs, bars 157–160 (a short first note and a rest)
+  and the straight eighths of 169–186.

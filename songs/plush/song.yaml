@@ -58,6 +58,9 @@ chunks:
   - { name: Outro b, bars: [90, 92] }
   - { name: Ending, bars: [93, 96] }
 fingeringOverrides: []
+lyrics:
+  nudge:
+    - { bar: 75, by: -1 }
 notes: >-
   Standard tuning, 72 BPM with short ritardandos to 64 BPM on the 2/4 bars 59 and 85 at the
   end of each Post-Chorus; no half/double-time issue (score 5:15, album take 5:14). Bars
@@ -82,3 +85,6 @@ notes: >-
   revision 9028613; npm run fetch-video): 98 anchors for 98 bars, bar 1 at 0:00.49, up to 1.5 s from
   the score's tempo map (bar 98). To check by ear: bars whose length in the recording is far from
   the score: 97 (×0.60).
+  Lyric nudge (ADR-0039, 2026-12-08): from bar 75 the lines started one note late (0.4 to 0.7 s
+  against the line times of LRCLIB's synced lyrics); a blank in bar 73 or 75 had taken a sung note.
+  One syllable is still too many at the end. Not heard against the recording.

@@ -1,4 +1,4 @@
-// npm run record-video -- <slug | app URL> [--out <file.mp4> | --dir <folder>] [--skip-existing] [--engine screen|obs|chrome] [--base <url>] [--size <W>x<H>] [--fps <n>] [--seconds <n>] [--listen] [--display-off]
+// npm run record-video -- <slug | app URL> [--out <file.mp4> | --dir <folder>] [--skip-existing] [--engine screen|obs|chrome] [--base <url>] [--size <W>x<H>] [--fps <n>] [--seconds <n>] [--listen] [--display-off] [--own-browser]
 // Records a song played from bar 1 with its YouTube video, as an MP4 for a private upload (ADR-0032,
 // ADR-0033, ADR-0035; steps for a batch in .claude/skills/record-video/SKILL.md).
 // The app is opened, YouTube and play through are chosen (every chunk once, the rests too, no
@@ -26,10 +26,14 @@
 //   --display-off  screen engine: Windows turns the display off once the capture runs (an OLED
 //              screen). Moving the mouse turns it on again. Not for now: on 2026-11-17 the
 //              capture was disturbed while the display was off (ADR-0035).
+//   --own-browser  screen engine: the song plays in your own browser, not in a Chrome the script
+//              starts. The script serves the app at a local address, opens it, and waits for one
+//              click on the page; it beeps when it records, and you press Space to play. For when YouTube refuses the script's
+//              Chrome (player error 5 at 0:45 in every take, 2026-12-09, ADR-0040).
 // The recording holds YouTube's audio and picture: keep it out of the repository (ADR-0011).
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, type WriteStream } from 'node:fs';
-import { get as httpGet } from 'node:http';
+import { createServer, get as httpGet, type IncomingMessage, type ServerResponse } from 'node:http';
 import { get as httpsGet } from 'node:https';
 import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -106,6 +110,9 @@ const AUDIO_OFFSET_MS = Number(process.env.RECORD_AUDIO_OFFSET_MS ?? 0);
 const SCREEN_SOURCE = process.env.RECORD_SCREEN_SOURCE;
 const MARKER_SILENCE_MS = 800; // between the end of the recording and the sync marker
 const CUT_GUARD_MS = 100; // the file ends this much before the measured end
+/** --own-browser: the local address the app is served at. An origin of its own, so its settings are no one else's. */
+const OWN_PORT = Number(process.env.RECORD_PORT ?? 4174);
+const OWN_SETTLE_MS = 6000; // after going full screen: the browser's "press Esc" note fades
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -120,13 +127,18 @@ const { values, positionals } = parseArgs({
     seconds: { type: 'string' },
     listen: { type: 'boolean' },
     'display-off': { type: 'boolean' },
+    'own-browser': { type: 'boolean' },
   },
 });
 
 const target = positionals[0];
 const engine = values.engine ?? (process.platform === 'win32' ? 'screen' : 'obs');
 if (!target || (engine !== 'obs' && engine !== 'chrome' && engine !== 'screen')) {
-  console.error('Usage: npm run record-video -- <slug | app URL> [--out <file.mp4> | --dir <folder>] [--skip-existing] [--engine obs|chrome|screen] [--base <url>] [--size <W>x<H>] [--fps <n>] [--seconds <n>] [--listen]');
+  console.error('Usage: npm run record-video -- <slug | app URL> [--out <file.mp4> | --dir <folder>] [--skip-existing] [--engine obs|chrome|screen] [--base <url>] [--size <W>x<H>] [--fps <n>] [--seconds <n>] [--listen] [--own-browser]');
+  process.exit(1);
+}
+if (values['own-browser'] && engine !== 'screen') {
+  console.error('--own-browser is for --engine screen.');
   process.exit(1);
 }
 
@@ -179,7 +191,7 @@ const appOrigin = new URL(base).origin;
 const appUrl = `${base}?song=${encodeURIComponent(slug)}&record=1`;
 
 console.log(`${song.artist} – ${song.title} (${slug}), video ${youtube.videoId}, about ${clock(expectedMs)}`);
-console.log(`${size.width}×${size.height} at ${fps} fps with ${engine === 'obs' ? 'OBS' : engine === 'screen' ? 'Chrome on the screen' : 'Chrome'} → ${out}`);
+console.log(`${size.width}×${size.height} at ${fps} fps with ${engine === 'obs' ? 'OBS' : engine === 'screen' ? (values['own-browser'] ? 'your own browser on the screen' : 'Chrome on the screen') : 'Chrome'} → ${out}`);
 
 let stopRequested = false;
 process.once('SIGINT', () => {
@@ -192,6 +204,25 @@ interface ObsStats {
   renderTotalFrames: number;
   renderSkippedFrames: number;
   outputSkippedFrames: number;
+}
+
+/** What the page tells while the song plays. `problem`: the take is spoilt, and why. */
+interface PlayState {
+  playing: boolean;
+  status: string | null | undefined;
+  message: string;
+  step: string;
+  problem?: string;
+}
+
+/** How the page is driven: by Playwright, or by the page's own helper (--own-browser). */
+interface Driver {
+  wait(ms: number): Promise<void>;
+  /** Presses Play and returns when the song plays. */
+  play(): Promise<void>;
+  state(): Promise<PlayState>;
+  /** Screen engine: the end of the recording is now. Pauses, waits, shows the sync marker; the ms from the end to the marker's first frame. */
+  marker(): Promise<number>;
 }
 
 /** How a capture starts, reports its size, and stops. */
@@ -342,18 +373,17 @@ async function preparePage(page: Page) {
 }
 
 /** Records the lead-in, presses Play and records until the song ends, plus the tail. */
-async function playSong(page: Page, capture: Capture) {
+async function playSong(driver: Driver, capture: Capture) {
   await capture.start();
-  await page.waitForTimeout(LEAD_IN_MS);
-  await page.keyboard.press('Space'); // Play (the transport shortcut), with the count-in
-  await page.locator('button[aria-label="Pause"]').waitFor({ timeout: 10_000 });
+  await driver.wait(LEAD_IN_MS);
+  await driver.play();
   const t0 = Date.now();
   let lastReport = 0;
   let reason = 'the song ended';
   const capMs = expectedMs * 1.5 + 120_000; // never runs on forever if the end is missed
 
   while (true) {
-    await page.waitForTimeout(500);
+    await driver.wait(500);
     const elapsed = Date.now() - t0;
     if (stopRequested) {
       reason = 'stopped';
@@ -368,15 +398,12 @@ async function playSong(page: Page, capture: Capture) {
       incomplete = true;
       break;
     }
-    const state = await page.evaluate(() => {
-      const video = document.querySelector('section[aria-label="Video"]');
-      return {
-        playing: !!document.querySelector('button[aria-label="Pause"]'),
-        status: video?.getAttribute('data-source-status'),
-        message: (video as HTMLElement | null)?.innerText.replace(/\s+/g, ' ').trim() ?? '',
-        step: ((el) => el?.getAttribute('aria-label') ?? el?.textContent ?? '')(document.querySelector('nav[aria-label="Practice plan"] [aria-current="step"]')),
-      };
-    });
+    const state = await driver.state();
+    if (state.problem) {
+      reason = state.problem;
+      incomplete = true;
+      break;
+    }
     if (state.status === 'error') {
       reason = `the YouTube player reported an error: ${state.message || 'no message'}`;
       incomplete = true;
@@ -390,9 +417,40 @@ async function playSong(page: Page, capture: Capture) {
   }
 
   const playedMs = Date.now() - t0;
-  await page.waitForTimeout(TAIL_MS);
+  await driver.wait(TAIL_MS);
   await capture.stop();
   console.log(`Recorded (${reason}): ${clock(playedMs)} played, ${((await capture.bytes()) / 1e6).toFixed(1)} MB`);
+}
+
+/** Playwright drives the page. */
+function pageDriver(page: Page): Driver {
+  type Marker = { __sifuArm: () => Promise<number[]>; __sifuMarker: () => Promise<number> };
+  return {
+    wait: (ms) => page.waitForTimeout(ms),
+    async play() {
+      await page.keyboard.press('Space'); // Play (the transport shortcut), with the count-in
+      await page.locator('button[aria-label="Pause"]').waitFor({ timeout: 10_000 });
+    },
+    state: () =>
+      page.evaluate(() => {
+        const video = document.querySelector('section[aria-label="Video"]');
+        return {
+          playing: !!document.querySelector('button[aria-label="Pause"]'),
+          status: video?.getAttribute('data-source-status'),
+          message: (video as HTMLElement | null)?.innerText.replace(/\s+/g, ' ').trim() ?? '',
+          step: ((el) => el?.getAttribute('aria-label') ?? el?.textContent ?? '')(document.querySelector('nav[aria-label="Practice plan"] [aria-current="step"]')),
+        };
+      }),
+    async marker() {
+      const latency = await page.evaluate(() => (window as unknown as Marker).__sifuArm());
+      if (process.env.RECORD_DEBUG) console.log(`AudioContext latency: base ${(latency[0]! * 1000).toFixed(1)} ms, output ${(latency[1]! * 1000).toFixed(1)} ms`);
+      const endAt = await page.evaluate(() => performance.now());
+      if (await page.locator('button[aria-label="Pause"]').count()) await page.keyboard.press('Space');
+      await page.waitForTimeout(MARKER_SILENCE_MS);
+      const flashAt = await page.evaluate(() => (window as unknown as Marker).__sifuMarker());
+      return flashAt - endAt;
+    },
+  };
 }
 
 /**
@@ -419,7 +477,7 @@ async function recordWithObs() {
 
     const statsBefore = await obs.call<ObsStats>('GetStats');
     const live = obs;
-    await playSong(app, {
+    await playSong(pageDriver(app), {
       async start() {
         const started = live.next('RecordStateChanged', (d) => d.outputState === 'OBS_WEBSOCKET_OUTPUT_STARTED');
         await live.call('StartRecord');
@@ -479,6 +537,7 @@ async function recordWithScreen() {
   const video = `${out}.video.mp4`;
   let obs: Obs | null = null;
   let browser: Browser | null = null;
+  let own: Awaited<ReturnType<typeof openOwnBrowser>> | null = null;
   let ff: ChildProcess | null = null;
   let ffmpeg = '';
   let recording = false;
@@ -496,32 +555,41 @@ async function recordWithScreen() {
     if ((await obs.call<{ outputActive: boolean }>('GetRecordStatus')).outputActive) throw new Error('OBS is already recording');
     await setUpObsSound(obs);
 
-    browser = await chromium.launch({
-      channel: 'chrome',
-      headless: false,
-      // No "controlled by automated test software" bar; the window is drawn also when covered.
-      ignoreDefaultArgs: ['--enable-automation'],
-      args: ['--force-device-scale-factor=1', '--autoplay-policy=no-user-gesture-required', '--disable-features=CalculateNativeWinOcclusion'],
-      handleSIGINT: false,
-    });
-    const context = await browser.newContext({ viewport: null });
-    const page = await context.newPage();
-    const cdp = await context.newCDPSession(page);
-    const { windowId } = await cdp.send('Browser.getWindowForTarget');
-    await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'fullscreen' } });
-    await page.waitForTimeout(1500);
-    await preparePage(page);
-    const inner = await page.evaluate(() => ({ width: Math.round(innerWidth * devicePixelRatio), height: Math.round(innerHeight * devicePixelRatio) }));
-    if (!SCREEN_SOURCE && (inner.width !== size!.width || inner.height !== size!.height)) throw new Error(`Chrome's page is ${inner.width}x${inner.height}, not the screen's ${size!.width}x${size!.height}: it did not go full screen.`);
-    await page.evaluate((title) => {
-      document.title = title;
-    }, SCREEN_TITLE);
+    let driver: Driver;
+    let inner: { width: number; height: number };
+    if (values['own-browser']) {
+      own = await openOwnBrowser();
+      driver = own.driver;
+      inner = own.inner;
+    } else {
+      browser = await chromium.launch({
+        channel: 'chrome',
+        headless: false,
+        // No "controlled by automated test software" bar; the window is drawn also when covered.
+        ignoreDefaultArgs: ['--enable-automation'],
+        args: ['--force-device-scale-factor=1', '--autoplay-policy=no-user-gesture-required', '--disable-features=CalculateNativeWinOcclusion'],
+        handleSIGINT: false,
+      });
+      const context = await browser.newContext({ viewport: null });
+      const page = await context.newPage();
+      const cdp = await context.newCDPSession(page);
+      const { windowId } = await cdp.send('Browser.getWindowForTarget');
+      await cdp.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'fullscreen' } });
+      await page.waitForTimeout(1500);
+      await preparePage(page);
+      inner = await page.evaluate(() => ({ width: Math.round(innerWidth * devicePixelRatio), height: Math.round(innerHeight * devicePixelRatio) }));
+      await page.evaluate((title) => {
+        document.title = title;
+      }, SCREEN_TITLE);
+      driver = pageDriver(page);
+    }
+    if (!SCREEN_SOURCE && (inner.width !== size!.width || inner.height !== size!.height)) throw new Error(`The browser's page is ${inner.width}x${inner.height}, not the screen's ${size!.width}x${size!.height}: it did not go full screen.`);
     await aimObsSound(obs);
 
     const live = obs;
     const statsBefore = await live.call<ObsStats>('GetStats');
     let log = '';
-    await playSong(page, {
+    await playSong(driver, {
       async start() {
         const started = live.next('RecordStateChanged', (d) => d.outputState === 'OBS_WEBSOCKET_OUTPUT_STARTED');
         await live.call('StartRecord');
@@ -557,7 +625,7 @@ async function recordWithScreen() {
           // composing, so the capture is not touched; a few frames are lost at the switch.
           const code = `Add-Type -Namespace Sifu -Name Display -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'; [Sifu.Display]::PostMessage([IntPtr]0xFFFF, 0x0112, [IntPtr]0xF170, [IntPtr]2) | Out-Null`;
           execFileSync('powershell.exe', ['-NoProfile', '-Command', code], { stdio: 'ignore' });
-          await page.waitForTimeout(2000);
+          await driver.wait(2000);
         }
       },
       async bytes() {
@@ -565,15 +633,8 @@ async function recordWithScreen() {
       },
       async stop() {
         // The end of the recording is here. Then silence, the marker, and both recorders stop.
-        type Marker = { __sifuArm: () => Promise<number[]>; __sifuMarker: () => Promise<number> };
-        const latency = await page.evaluate(() => (window as unknown as Marker).__sifuArm());
-        if (process.env.RECORD_DEBUG) console.log(`AudioContext latency: base ${(latency[0]! * 1000).toFixed(1)} ms, output ${(latency[1]! * 1000).toFixed(1)} ms`);
-        const endAt = await page.evaluate(() => performance.now());
-        if (await page.locator('button[aria-label="Pause"]').count()) await page.keyboard.press('Space');
-        await page.waitForTimeout(MARKER_SILENCE_MS);
-        const flashAt = await page.evaluate(() => (window as unknown as Marker).__sifuMarker());
-        markerDeltaMs = flashAt - endAt;
-        await page.waitForTimeout(600);
+        markerDeltaMs = await driver.marker();
+        await driver.wait(600);
         const child = ff!;
         const exited = new Promise<void>((done) => (child.exitCode !== null ? done() : child.once('exit', () => done())));
         child.stdin!.write('q');
@@ -601,6 +662,7 @@ async function recordWithScreen() {
       await new Promise((r2) => setTimeout(r2, 2000)); // OBS finishes the file
     }
   } finally {
+    await own?.close().catch(() => undefined);
     await browser?.close().catch(() => undefined);
     await obs?.close().catch(() => undefined);
   }
@@ -614,6 +676,338 @@ async function recordWithScreen() {
   } catch (e) {
     failure ??= e;
   }
+}
+
+/** What the page's helper posts, four times a second. */
+interface OwnPoll {
+  phase: 'loading' | 'ready' | 'arming' | 'armed' | 'done';
+  inner: { width: number; height: number };
+  state: PlayState;
+  results: Record<string, { value?: unknown; error?: string }>;
+}
+
+/**
+ * --own-browser (ADR-0040): the app is served at a local address, every page with a helper script
+ * added, and opened in the owner's own browser. The helper does in the page what Playwright does
+ * otherwise: the settings, the corner pixel, the window's title, the sync marker. It waits for one
+ * click, which takes the page full screen; the owner presses Space at the script's beep, and the
+ * helper then takes its orders from here.
+ */
+async function openOwnBrowser(): Promise<{ driver: Driver; inner: { width: number; height: number }; close(): Promise<void> }> {
+  const upstream = new URL(base);
+  const settings = JSON.stringify({
+    repeatMode: 'once',
+    mixer: { master: { volume: 100, muted: false }, video: { volume: 100, muted: false }, music: { volume: 100, muted: false }, click: { volume: 70, muted: true }, voice: { volume: 100, muted: true } },
+  });
+  const helper = `<script>globalThis.__name ??= (f) => f;(${ownBrowserHelper.toString()})(${JSON.stringify({ title: SCREEN_TITLE, settings, silenceMs: MARKER_SILENCE_MS, settleMs: OWN_SETTLE_MS })})</script>`;
+
+  let last: OwnPoll | null = null;
+  let lastAt = 0;
+  let command: { id: number; name: string } | null = null;
+
+  const proxy = (req: IncomingMessage, res: ServerResponse) => {
+    const get = upstream.protocol === 'https:' ? httpsGet : httpGet;
+    const headers: Record<string, string> = { 'accept-encoding': 'identity' };
+    if (req.headers.range) headers.range = req.headers.range;
+    get(new URL(req.url ?? '/', upstream.origin), { headers }, (r) => {
+      const type = String(r.headers['content-type'] ?? 'application/octet-stream');
+      // Nothing is cached under this address: the next run may serve another build.
+      const head: Record<string, string> = { 'content-type': type, 'cache-control': 'no-store' };
+      for (const h of ['content-range', 'accept-ranges', 'location'] as const) if (r.headers[h]) head[h] = String(r.headers[h]);
+      if (type.includes('text/html')) {
+        head['content-type'] = 'text/html; charset=utf-8'; // the helper pushes the page's own charset tag out of the browser's sight
+        const chunks: Buffer[] = [];
+        r.on('data', (c: Buffer) => chunks.push(c));
+        r.on('end', () => {
+          const html = Buffer.concat(chunks).toString('utf8');
+          res.writeHead(r.statusCode ?? 200, head);
+          res.end(/<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + helper) : helper + html);
+        });
+      } else {
+        if (r.headers['content-length']) head['content-length'] = String(r.headers['content-length']);
+        res.writeHead(r.statusCode ?? 200, head);
+        r.pipe(res);
+      }
+    }).on('error', (e) => {
+      res.writeHead(502, { 'content-type': 'text/plain' });
+      res.end(`${upstream.origin} did not answer: ${e.message}`);
+    });
+  };
+
+  const server = createServer((req, res) => {
+    if (req.method === 'POST' && req.url === '/__record/poll') {
+      let body = '';
+      req.setEncoding('utf8');
+      req.on('data', (c: string) => (body += c));
+      req.on('end', () => {
+        try {
+          last = JSON.parse(body) as OwnPoll;
+          lastAt = Date.now();
+        } catch {
+          // not ours
+        }
+        res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
+        res.end(JSON.stringify({ command }));
+      });
+      return;
+    }
+    proxy(req, res);
+  });
+  await new Promise<void>((done, fail) => {
+    server.once('error', (e) => fail(new Error(`The local address for --own-browser could not be opened (port ${OWN_PORT}; set RECORD_PORT for another): ${e.message}`)));
+    server.listen(OWN_PORT, '127.0.0.1', done);
+  });
+  const close = async () => {
+    if (last && Date.now() - lastAt < 3000) await run('bye', 3000).catch(() => undefined);
+    server.closeAllConnections();
+    await new Promise<void>((done) => server.close(() => done()));
+  };
+
+  const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+  const gone = () => Date.now() - lastAt > 8000;
+  let nextId = 0;
+  /** Has the page's helper do one thing, and waits for its answer. */
+  async function run(name: string, timeoutMs: number): Promise<unknown> {
+    const id = ++nextId;
+    command = { id, name };
+    for (const end = Date.now() + timeoutMs; Date.now() < end; await sleep(50)) {
+      const r = (last as OwnPoll | null)?.results[String(id)];
+      if (r) {
+        if (r.error) throw new Error(r.error);
+        return r.value;
+      }
+      if (gone()) break;
+    }
+    throw new Error(gone() ? 'The page stopped answering: the tab was closed or left.' : `The page did not answer "${name}" in ${timeoutMs / 1000} s.`);
+  }
+
+  try {
+    const url = `http://localhost:${OWN_PORT}${upstream.pathname}?song=${encodeURIComponent(slug)}&record=1`;
+    console.log(`Open this in your browser, if it does not open by itself, and click on the page when it says so:\n  ${url}`);
+    console.log('After the click the page goes full screen. At the beep, press Space; then leave the mouse and the keyboard alone until the page says it is done. No other sound in the browser meanwhile.');
+    // The default browser, as a link opens: no automation, the owner's own profile.
+    if (!process.env.RECORD_OWN_NO_OPEN) spawn('rundll32', ['url.dll,FileProtocolHandler', url], { detached: true, stdio: 'ignore' }).unref();
+
+    let told = false;
+    for (const end = Date.now() + 15 * 60_000; ; await sleep(200)) {
+      const poll = last as OwnPoll | null;
+      if (stopRequested) throw new Error('Stopped before the recording started.');
+      if (Date.now() > end) throw new Error('No click on the page within 15 minutes.');
+      if (poll && lastAt && gone()) throw new Error('The page stopped answering before the click: the tab was closed or left.');
+      if (poll?.phase === 'ready' && !told) {
+        told = true;
+        console.log('The song is ready: click on the page.');
+      }
+      if (poll?.phase === 'armed') break;
+    }
+    await sleep(500); // a poll after the page went full screen
+  } catch (e) {
+    await close();
+    throw e;
+  }
+
+  const driver: Driver = {
+    wait: sleep,
+    // Play is the owner's own key press: the browser lets a video start only from one (a click made
+    // by the helper left YouTube paused, 2026-12-10). The cue is a beep from another process, which
+    // OBS, recording the browser's sound only, does not hear.
+    async play() {
+      spawn('powershell.exe', ['-NoProfile', '-Command', '[console]::beep(880, 400)'], { stdio: 'ignore' });
+      console.log('Recording: press Space on the page now.');
+      for (const end = Date.now() + 60_000; Date.now() < end; await sleep(50)) {
+        if (stopRequested) throw new Error('Stopped before the song played.');
+        if (gone()) throw new Error('The page stopped answering: the tab was closed or left.');
+        if ((last as OwnPoll | null)?.state.playing) return;
+      }
+      throw new Error('The song did not start within a minute of the beep: Space was not pressed on the page.');
+    },
+    async state() {
+      const poll = last!;
+      if (gone()) return { ...poll.state, problem: 'the page stopped answering: the tab was closed or left' };
+      if (!SCREEN_SOURCE && (poll.inner.width !== size!.width || poll.inner.height !== size!.height)) return { ...poll.state, problem: `the page left full screen (${poll.inner.width}x${poll.inner.height})` };
+      return poll.state;
+    },
+    async marker() {
+      return Number(await run('marker', 15_000));
+    },
+  };
+  return { driver, inner: last!.inner, close };
+}
+
+/**
+ * Runs in the page, before the app (--own-browser). Self-contained: it is sent as text.
+ */
+function ownBrowserHelper(o: { title: string; settings: string; silenceMs: number; settleMs: number }) {
+  if (window.top !== window) return;
+  // A fresh start of the song at bar 1, play through, the metronome silent (as preparePage does).
+  // This address is the recorder's own, so nothing of the owner's is lost.
+  try {
+    for (const key of Object.keys(localStorage)) if (key.startsWith('bass-trainer:v1:')) localStorage.removeItem(key);
+    localStorage.setItem('bass-trainer:v1:settings', o.settings);
+  } catch {
+    // blocked storage: the app's defaults
+  }
+  const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+  const find = (selector: string) => document.querySelector<HTMLElement>(selector);
+  let phase: 'loading' | 'ready' | 'arming' | 'armed' | 'done' = 'loading';
+  let ctx: AudioContext | null = null;
+  let cover: HTMLElement | null = null;
+  let note: HTMLElement | null = null;
+  const results: Record<string, { value?: unknown; error?: string }> = {};
+  let ran = 0;
+
+  const say = (text: string) => {
+    if (!cover) return;
+    cover.style.background = 'rgba(0,0,0,0.88)';
+    cover.style.cursor = 'default';
+    if (!note) {
+      note = document.createElement('div');
+      note.style.cssText = 'max-width:900px;padding:32px;font:600 28px/1.4 system-ui,sans-serif;color:#fff;text-align:center;white-space:pre-line';
+      cover.append(note);
+    }
+    note.textContent = text;
+  };
+  /** Nothing to read, nothing hovered: the cover stays over the page, clear, without a pointer. */
+  const clear = () => {
+    note?.remove();
+    note = null;
+    cover!.style.background = 'transparent';
+    cover!.style.cursor = 'none';
+  };
+
+  const readState = () => {
+    const video = find('section[aria-label="Video"]');
+    return {
+      playing: !!find('button[aria-label="Pause"]'),
+      status: video?.getAttribute('data-source-status') ?? null,
+      message: (phase === 'armed' ? video?.innerText.replace(/\s+/g, ' ').trim() : '') ?? '',
+      step: ((el) => el?.getAttribute('aria-label') ?? el?.textContent ?? '')(find('nav[aria-label="Practice plan"] [aria-current="step"]')),
+    };
+  };
+  const ready = () => {
+    if (!find('section[aria-label="Notation and tab"]') || document.body.innerText.includes('Loading notation…')) return false;
+    if (!find('section[aria-label="Video"][data-source-status="ready"]')) return false;
+    const play = find('button[aria-label="Play"]') as HTMLButtonElement | null;
+    return !!play && !play.disabled;
+  };
+
+  const commands: Record<string, () => Promise<unknown>> = {
+    // The end of the recording is now: pause, silence, then a 1 kHz beep and a white block in the
+    // top left corner from the frame in which the beep starts (as preparePage's marker).
+    async marker() {
+      const c = ctx!;
+      await c.resume();
+      const endAt = performance.now();
+      find('button[aria-label="Pause"]')?.click();
+      await sleep(o.silenceMs);
+      const flashAt = await new Promise<number>((resolve) => {
+        const at = c.currentTime + 0.2;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.frequency.value = 1000;
+        gain.gain.value = 0.5;
+        osc.connect(gain).connect(c.destination);
+        osc.start(at);
+        osc.stop(at + 0.08);
+        const block = document.createElement('div');
+        block.style.cssText = 'position:fixed;left:0;top:0;width:32px;height:16px;background:#fff;z-index:2147483647;display:none';
+        document.body.append(block);
+        let frames = 0;
+        let shownAt = 0;
+        const tick = (ts: number) => {
+          if (!frames) {
+            if (c.currentTime >= at) {
+              block.style.display = 'block';
+              frames = 1;
+              shownAt = ts;
+            }
+          } else if (++frames > 8) {
+            block.remove();
+            resolve(shownAt);
+            return;
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      return flashAt - endAt;
+    },
+    async bye() {
+      phase = 'done';
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+      say('The recording is done.\nYou can close this tab.');
+      return null;
+    },
+  };
+
+  const loop = async () => {
+    let failures = 0;
+    while (phase !== 'done') {
+      await sleep(250);
+      if (document.title !== o.title) document.title = o.title;
+      if (phase === 'loading' && ready()) {
+        await sleep(1500); // the player settles
+        phase = 'ready';
+        say('Click anywhere to record.\n\nThe page goes full screen. A few seconds later you hear a beep: press Space then, and the song plays. After that, leave the mouse and the keyboard alone until this page says it is done.');
+      }
+      try {
+        const inner = { width: Math.round(innerWidth * devicePixelRatio), height: Math.round(innerHeight * devicePixelRatio) };
+        const r = await fetch('/__record/poll', { method: 'POST', body: JSON.stringify({ phase, inner, state: readState(), results }) });
+        const reply = (await r.json()) as { command: { id: number; name: string } | null };
+        failures = 0;
+        const c = reply.command;
+        if (c && c.id > ran) {
+          ran = c.id;
+          const run = commands[c.name];
+          (run ? run() : Promise.reject(new Error(`Unknown command ${c.name}`))).then(
+            (value) => (results[c.id] = { value }),
+            (e: unknown) => (results[c.id] = { error: e instanceof Error ? e.message : String(e) }),
+          );
+        }
+      } catch {
+        if (++failures < 12) continue;
+        phase = 'done';
+        if (document.fullscreenElement) await document.exitFullscreen().catch(() => undefined);
+        say('The recorder has stopped.\nYou can close this tab.');
+      }
+    }
+  };
+
+  addEventListener('DOMContentLoaded', () => {
+    // Windows Graphics Capture hands over a frame only when the window changes. One pixel in the
+    // corner changes between two blacks on every frame, so every frame is handed over.
+    const dot = document.createElement('div');
+    dot.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;z-index:2147483647;pointer-events:none;background:#000';
+    document.body.append(dot);
+    let odd = false;
+    const tick = () => {
+      odd = !odd;
+      dot.style.background = odd ? '#010101' : '#000';
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+
+    cover = document.createElement('div');
+    cover.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center';
+    document.body.append(cover);
+    say('Loading the song…');
+    cover.addEventListener('click', () => {
+      if (phase !== 'ready') return;
+      phase = 'arming';
+      void (async () => {
+        ctx = new AudioContext();
+        await ctx.resume();
+        await document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => undefined);
+        (document.activeElement as HTMLElement | null)?.blur(); // Space goes to the transport, not to a button
+        say('Wait for the beep, then press Space.');
+        await sleep(o.settleMs - 1000);
+        clear();
+        await sleep(1000);
+        phase = 'armed';
+      })();
+    });
+    void loop();
+  });
 }
 
 /**
@@ -993,7 +1387,7 @@ async function recordWithChrome() {
       return new Promise<void>((done, fail) => file.write(buf, (e) => (e ? fail(e) : done())));
     });
     await preparePage(page);
-    await playSong(page, {
+    await playSong(pageDriver(page), {
       async start() {
         const started = await page.evaluate(startRecording, { fps, width: size!.width, height: size!.height, videoBps, audioBps, segmentBytes: SEGMENT_BYTES, listen: !!values.listen });
         console.log(`Recording ${started.width}×${started.height} at ${started.frameRate} fps, ${started.mimeType}, audio ${started.channels} ch ${started.sampleRate} Hz`);

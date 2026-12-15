@@ -252,7 +252,7 @@ Types are in `src/core/model.ts`. The fields work as follows:
 - `maxFret` is the highest fret after re-tabbing.
 - Dead notes keep their source tab and have `finger: null`.
 - An open-string note has `finger: 0` and `position: null`.
-- `lyrics` (ADR-0024): synced lyrics come from the vocal track (the track with the most sung syllables, or `lyrics.track`); each word has absolute start and end ticks in played order. Unsynced lyrics come from `lyrics.text` in `song.yaml` and have `words: []`. `section` is a `[…]` comment line above the line and `gap` a blank line before it.
+- `lyrics` (ADR-0024): synced lyrics come from the vocal track (the track with the most sung syllables, or `lyrics.track`); each word has absolute start and end ticks in played order. A tied note and a grace note have no syllable of their own, and `lyrics.nudge` corrects a vocal track whose text does not fit its notes (ADR-0039). With `lyrics.source: aligned` the words and lines are those of `lyrics.text` and the times those of the vocal track (ADR-0039). Unsynced lyrics come from `lyrics.text` in `song.yaml` and have `words: []`. `section` is a `[…]` comment line above the line and `gap` a blank line before it.
 
 ### 6.2 Sidecar `song.yaml` (ADR-0013)
 
@@ -281,10 +281,14 @@ strings:                              # optional (ADR-0038); 0 = lowest string
   place:                              # in these bars the notes are played on this string
     - { bars: [37, 40], string: 2 }   # optional pitch (MIDI): only that pitch
 lyrics:                               # optional (ADR-0024)
-  source: score                       # score | text | none (default: score if it has lyrics, else text)
+  source: score                       # score | text | aligned | none (default: score if it has lyrics, else text)
+                                      # aligned: the words and lines of text, the timing of the vocal track (ADR-0039)
   track: 0                            # vocal track name or index (default: most sung syllables)
+  nudge:                              # corrections when the track's text does not fit its notes (ADR-0039)
+    - { bar: 182, by: -1 }            # from this written bar: -1 = the last sung note left empty before it gets a syllable; 1 = one note later
   text: |                             # unsynced lyrics, for scores without a vocal track with lyrics
     [Verse 1]
+    [bar 12]                          # with aligned: where the line under it starts, when the vocal track does not say or is wrong
     first line of the verse
     second line
 
@@ -357,7 +361,7 @@ One `PlaybackClock` interface drives the UI. Implementations: `YouTubeClock`, `S
 - Static site built with Vite and deployed by a GitHub Actions workflow to GitHub Pages at `https://elsewhat.github.io/bass-guitar-sifu/`.
 - Public repository and public site. There is no access control.
 - All songs, sidecars, generated data (ADR-0014) and count samples are committed to the repository.
-- Practice videos (ADR-0032): `npm run record-video` records the practice view playing a song with YouTube, from bar 1 in play through, as an MP4 at the screen's resolution. On Windows the app plays in full-screen Chrome, ffmpeg records that window (Windows Graphics Capture, NVENC) and OBS records the sound; the two are joined on a marker after the song (ADR-0035). The steps for a song or a batch are in the `record-video` skill. The owner uses the videos as unlisted YouTube videos. They are kept outside the repository.
+- Practice videos (ADR-0032): `npm run record-video` records the practice view playing a song with YouTube, from bar 1 in play through, as an MP4 at the screen's resolution. On Windows the app plays in full-screen Chrome, ffmpeg records that window (Windows Graphics Capture, NVENC) and OBS records the sound; the two are joined on a marker after the song (ADR-0035). With `--own-browser` the song plays in the owner's own browser, served at a local address with a helper script: the owner clicks the page and presses Space at a beep (ADR-0040). The steps for a song or a batch are in the `record-video` skill. The owner uses the videos as unlisted YouTube videos. They are kept outside the repository.
 
 ## 11. Catalogue at design time
 
@@ -417,6 +421,7 @@ Not built:
 - `fetch-video --write` does not know which songs have measured anchors (ADR-0029, ADR-0030) and would replace them. The warning is only in those songs' `notes`.
 - The importer does not read natural harmonics (ADR-0007). Only Intension and Schism have them.
 - The design artboards have no chord view (stacked tab rows) and still show the `Intro skipped` chip in place of the rest rows (ADR-0031).
+- Lyric timing from the recording (ADR-0039): line times from synced lyrics measured in the recording, for the songs with unsynced lyrics and as a check of the vocal tracks; tapping the lines in the app to get `[bar N]` marks; forced alignment to the recording.
 
 Known limits:
 
@@ -429,6 +434,7 @@ Songs:
 - Twelve of the Motorpsycho tabs from Songsterr are AI transcriptions (the nine songs added on 2026-10-30, Vortex Surfer, The Wheel and wearing yr smell), and nobody has checked the six transcribed Roadwork songs by ear (ADR-0030). Corrections to those six go into `scripts/transcribe/songs/<slug>.json`; the features computed from the audio were not kept, so a new reading needs the recordings again, with the owner's permission.
 - The Wheel and wearing yr smell come from AI-generated Songsterr tabs like Vortex Surfer, whose bars sat a quarter note late on the video (ADR-0029). They are not measured.
 - The three extra Vortex Surfer copies (ADR-0029, ADR-0030) are for comparing. To remove one, delete its folder in `songs/` and run `npm run build:songs`.
+- Lyrics: in six songs the syllables of the vocal track still do not end on the last sung note, by one note, and by five syllables in Stinkfist, whose last words are missing (ADR-0039). 29 songs with a vocal track have not been compared with line times from the recording.
 
 For the owner to decide:
 
@@ -436,3 +442,4 @@ For the owner to decide:
 - The source switch, the chips and the subtitle band lie over the YouTube player, as in the design. YouTube's developer policies do not allow elements in front of the player (ADR-0028).
 - With the Metronome, the bars where the bass rests are counted through; and in "repeat" mode a rest between two chunks is played once on the way (ADR-0031).
 - Practice videos: only Go with the Flow and the 21 Motorpsycho songs are recorded from the screen (ADR-0035). The other 36 are OBS recordings with repeated frames.
+- Practice videos: since 2026-12-09 YouTube stops every recording in the script's own Chrome at about 0:45 (player error 5). `--own-browser` records in the owner's browser with a click and a key press per song (ADR-0040); an unattended batch is not possible until the error goes away.

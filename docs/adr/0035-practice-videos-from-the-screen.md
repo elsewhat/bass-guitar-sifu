@@ -65,7 +65,7 @@ Amends ADR-0032 and ADR-0033: `--engine screen` is how practice videos are recor
   - The script does not check for this. A song with many more gaps than one per 40 s is recorded again.
 - **The sound's timing.** The owner takes OBS's sound-to-strip timing (ADR-0033) as right. Joined on the marker alone, the sound was 72, 69 and 60 ms early against the strip in three recordings, measured against a fresh OBS recording. `MARKER_SOUND_EARLY_MS = 67` corrects that; Go with the Flow then has the sound 10 ms late. The cause is not established, and another PC or sound device may need another value.
 - The YouTube picture is about a frame earlier against the strip than in an OBS recording (8 to 17 ms). Not corrected.
-- **YouTube player error 5** stops about one recording in ten at 0:43 to 0:45. Not explained. The file is saved as `(incomplete)`, and a batch with `--skip-existing` run again records only those songs.
+- **YouTube player error 5** stops about one recording in ten at 0:43 to 0:45. Not explained. On 2026-12-09 and 2026-12-10 it stopped every recording; `--own-browser` plays the song in the owner's own browser instead (ADR-0040). The file is saved as `(incomplete)`, and a batch with `--skip-existing` run again records only those songs.
 - The file has a variable frame rate. YouTube accepts that; a player that assumes 60 fps would drift by 11 ms in three minutes.
 - OBS 33 shows a "Crash Detected" dialog and never starts its server when its last run left a marker in `.sentinel`. The script removes those markers before it starts OBS, and waits until OBS takes requests.
 - Not explained: the few frames lost around Play and at the song's end; and one 50 s test, started from a hidden console window, that lost 1.5 frames a second.

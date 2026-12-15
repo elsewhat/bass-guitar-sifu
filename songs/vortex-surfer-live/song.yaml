@@ -113,6 +113,9 @@ chunks:
   - { name: Outro, bars: [220, 224] }
 fingeringOverrides:
   - { bar: 163, tick: 0, string: 1, fret: 2, finger: 1 }
+strings:
+  place:
+    - { bars: [1, 116], string: 1 }   # B, A, G, E on the A string (frets 14, 12, 10, 7), not on the D and G strings
 notes: >-
   A further copy of Vortex Surfer (ADR-0029): the live take on Roadwork Vol. 1 (live in Europe
   1998), track 7, the upload "Vortex Surfer (Live)" by Motorpsycho - Topic (rFqaa8PWC_I). The others
@@ -157,6 +160,9 @@ notes: >-
   220–221, D struck in each of 222–224). Bars 1–116 and 163–179 were changed by hand on 2026-12-02
   (read-score.ts, write-score.ts); transcribe.py would not write them this way. The held B of 163–164
   is kept on the A string, as in the studio tab, by a fingering override.
+  Strings (owner, 2026-12-09, ADR-0038): bars 1–116 are placed on the A string: B at fret 14, A at
+  12, G at 10, E at 7, where score.gp has them at G 4, G 2, G 0 and D 2. The pitches are the same;
+  the owner hears them as too high on the D and G strings. The Break (163–179) keeps the G string.
   YouTube: the sync anchors are the bar starts measured in the recording (ADR-0029). Do not run
   fetch-video --write for this song.
   To check by ear: the tab ring on the first B♭ at 4:11 and on the first B after the break at 6:25;

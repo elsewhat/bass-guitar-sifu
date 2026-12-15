@@ -40,5 +40,7 @@
 | [0036](0036-record-mode.md) | Record mode (`?record=1`): YouTube and play through, without the source switch, Restart chunk, the repeat button and Next chunk | Proposed |
 | [0037](0037-stage-width-16-9.md) | The stage is as wide as the window, from 16:10 (1440 px) to 16:9 (1600 px); wider screens keep 16:9 | Proposed |
 | [0038](0038-strings-of-a-song.md) | A song can say which strings its part is played on (`strings.unused`, `strings.place`) | Proposed |
+| [0039](0039-lyric-timing.md) | Lyric timing: a tied note and a grace note get no syllable; `lyrics.nudge` corrects a vocal track that does not fit; `lyrics.source: aligned` gives the words of `lyrics.text` the timing of the vocal track, with `[bar N]` marks | Proposed |
+| [0040](0040-practice-videos-in-the-owners-browser.md) | Practice videos played in the owner's own browser (`--own-browser`): the script serves the app with a helper, the owner clicks and presses Space, the script records | Proposed |
 
 Format: Context, Decision (or Options for proposed ADRs), Consequences, Alternatives where relevant. New ADRs get the next number; superseded ADRs keep their file with status "Superseded by ADR-00NN".

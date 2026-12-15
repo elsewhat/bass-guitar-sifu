@@ -67,6 +67,8 @@ With an MP3, use its tempo to confirm the `tempo.note` (it follows the tempo map
 Lyrics come from the score (ADR-0024); do not look them up or type them. The report's `## Lyrics` section tells you what the build will use:
 
 - `Synced from [i] "<track>"`: the vocal track with the most sung syllables. If that is a backing-vocals track while the lead also has lyrics, write `lyrics: { track: <lead track name> }`. The build warns when lines are cut by timing because the file's lyrics text has no line breaks; that is fine, mention it in the summary.
+- When the vocal track's words are wrong or it has no lines (AI-made tabs), the owner can paste the lyrics as `lyrics.text` and set `lyrics.source: aligned`: the text gives the words and lines, the vocal track the timing, and `[bar N]` or `[bar N.B]` above a line says where the line starts, for a line the track does not have or one that starts in the wrong place (ADR-0039). Do not paste published lyrics yourself.
+- When the lyrics run early or late from some bar on, the vocal track's text does not fit its notes. `lyrics.nudge: [{ bar, by }]` corrects it from that bar: `by: -1` gives a syllable to the last sung note that a blank left empty, `by: 1` moves the syllables one note later (ADR-0039).
 - `No vocal track with lyrics`: the song has no lyrics until the owner pastes them into `song.yaml` as `lyrics.text` (a `text: |` block scalar: one line per lyric line, blank lines between stanzas, `[Chorus]` lines as labels). Do not fetch or write lyrics yourself; they are copyrighted text. Say so in the summary.
 
 ## 4c. Album cover

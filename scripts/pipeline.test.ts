@@ -7,7 +7,8 @@ import { solveFingering } from '../src/core/fingering';
 import { scoreDurationSeconds } from '../src/core/timing';
 import { stringNames, tuningName } from '../src/core/tuning';
 import { buildSong, loadLyrics } from './lib/build';
-import { importBassTrack, loadScore, pickBassTrack, unrollRepeats } from './lib/gp-import';
+import { importBassTrack, loadScore, pickBassTrack, unrollRepeats, writtenScoreOf } from './lib/gp-import';
+import { beatSyllables, pickLyricsTrack } from './lib/gp-lyrics';
 import { locateGp } from './lib/locate';
 import { parseSidecar } from './lib/sidecar';
 import { stableJson } from './lib/stable-json';
@@ -183,13 +184,59 @@ describe('lyrics (ADR-0024)', () => {
     const { lyrics, warnings } = lyricsOf('creep');
     expect(warnings).toEqual([]);
     expect(lyrics).toMatchObject({ synced: true, source: 'Thom Yorke | Vocals' });
-    expect(lyrics!.lines).toHaveLength(44);
+    expect(lyrics!.lines).toHaveLength(38); // the lines of the text; with the syllables on their notes no rest cuts a line
     expect(lyrics!.lines.filter((l) => l.section).length).toBe(7);
     const all = words(lyrics!.lines);
     expect(all).toHaveLength(167);
     expect(all.every((w, i) => w.end > w.start && (i === 0 || w.start >= all[i - 1]!.start))).toBe(true);
     expect(all.some((w) => /[-+_]$/.test(w.text))).toBe(false); // syllables are joined into words
     expect(all[0]!.start).toBe(7 * 4 * 960 + 1920); // bar 8, beat 3
+  });
+
+  const tied = (b: { notes: { isTieDestination: boolean }[] }) => b.notes.length > 0 && b.notes.every((n) => n.isTieDestination);
+  const sung = (slug: string, nudges: { bar: number; by: number }[] = []) => {
+    const score = loadScore(join('songs', slug, 'score.gp'));
+    const track = writtenScoreOf(score).tracks[pickLyricsTrack(score)!.index]!;
+    const beats = track.staves[0]!.bars.flatMap((bar) => bar.voices[0]?.beats ?? []).filter((b) => !b.isEmpty && !b.isRest);
+    const map = beatSyllables(track, nudges);
+    const last = beats.findLastIndex((b) => map.has(b));
+    const unsung = (b: (typeof beats)[number]) => tied(b) || b.graceType !== 0;
+    return {
+      map,
+      beats,
+      tiedSung: beats.filter((b) => map.has(b) && tied(b)).length,
+      graceSung: beats.filter((b) => map.has(b) && b.graceType !== 0).length,
+      graces: beats.filter((b) => b.graceType !== 0).length,
+      after: beats.slice(last + 1).filter((b) => !unsung(b)).length,
+    };
+  };
+
+  it('gives no syllable to a tied note, and lets a blank skip a note (ADR-0039)', () => {
+    // About a Girl: 160 syllables for 160 notes that are not tied; its 6 blanks stand for tied notes.
+    const girl = sung('about-a-girl');
+    expect([girl.map.size, girl.tiedSung, girl.after]).toEqual([160, 0, 0]);
+    // Ænema: 556 syllables and 29 blanks for 585 notes that are not tied.
+    const aenema = sung('aenema');
+    expect([aenema.map.size, aenema.tiedSung, aenema.after]).toEqual([556, 0, 0]);
+  });
+
+  it('gives no syllable to a grace note (ADR-0039)', () => {
+    // Smells Like Teen Spirit: 45 grace notes in the vocal track; without them the syllables end on the last note.
+    const spirit = sung('smells-like-teen-spirit');
+    expect([spirit.graces, spirit.graceSung, spirit.tiedSung, spirit.after]).toEqual([45, 0, 0, 0]);
+    const flow = sung('go-with-the-flow');
+    expect([flow.graces, flow.graceSung, flow.after]).toEqual([33, 0, 0]);
+  });
+
+  it('moves syllables onto notes a blank had taken with lyrics.nudge (ADR-0039)', () => {
+    const slug = 'pneuma';
+    const nudges = parseSidecar(readFileSync(join('songs', slug, 'song.yaml'), 'utf8'), slug).lyrics!.nudge!;
+    expect(nudges).toHaveLength(5);
+    // Without the nudges the last 5 syllables find no note; with them every syllable has one.
+    expect(sung(slug).map.size).toBe(148);
+    const fixed = sung(slug, nudges);
+    expect([fixed.map.size, fixed.tiedSung, fixed.after]).toEqual([153, 0, 0]);
+    expect(() => sung(slug, [{ bar: 71, by: -1 }])).toThrow(/no sung note without a syllable/);
   });
 
   it('cuts lines at rests and sentence ends when the text has no line breaks (Killing in the Name)', () => {

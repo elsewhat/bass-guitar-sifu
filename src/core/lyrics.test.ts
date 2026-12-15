@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lineSwitchTicks, lyricChunks, lyricsCursor, LINE_LEAD, parseLyricsText, syncedLyrics, type Syllable } from './lyrics';
+import { alignLyrics, lineSwitchTicks, lyricBarMarks, lyricChunks, lyricsCursor, LINE_LEAD, parseLyricsText, syncedLyrics, type Syllable } from './lyrics';
 import { PPQ } from './model';
 
 // Made-up words only: the real lyrics live in the song files (ADR-0024).
@@ -154,5 +154,121 @@ describe('lyricsCursor', () => {
     expect(lyricsCursor(lines, switches, 8000 - LINE_LEAD)).toEqual({ line: 1, sung: 0, active: false });
     expect(lyricsCursor(lines, switches, 8500)).toEqual({ line: 1, sung: 2, active: true });
     expect(lyricsCursor(lines, switches, 0)).toEqual({ line: 0, sung: 1, active: true });
+  });
+});
+
+describe('alignLyrics (ADR-0039)', () => {
+  // Placeholder words. Sung words: one per eighth note from tick 0, each an eighth long.
+  const sungOf = (s: string) => s.split(' ').map((text, i) => ({ text, start: i * 480, end: i * 480 + 480 }));
+  const textOf = (...lines: string[]) => parseLyricsText(lines.join('\n'));
+
+  it('takes the words and lines from the text and the times from the sung words', () => {
+    const a = alignLyrics(textOf('[Verse]', 'Red green, blue', '', 'yellow "white" black!'), sungOf('red green blue yellow white black'));
+    expect(a.lines.map((l) => [l.text, l.section, l.gap])).toEqual([
+      ['Red green, blue', 'Verse', false],
+      ['yellow "white" black!', null, true],
+    ]);
+    expect(a.lines[1]!.words).toEqual([
+      { text: 'yellow', start: 1440, end: 1920 },
+      { text: '"white"', start: 1920, end: 2400 },
+      { text: 'black!', start: 2400, end: 2880 },
+    ]);
+    expect([a.words, a.same, a.replaced, a.placed, a.dropped]).toEqual([6, 6, 0, 0, 0]);
+  });
+
+  it('gives a misheard word the time of the word sung in its place', () => {
+    const a = alignLyrics(textOf('red green blue yellow'), sungOf('red grey glue yellow'));
+    expect(a.lines[0]!.words.map((w) => w.start)).toEqual([0, 480, 960, 1440]);
+    expect([a.same, a.replaced]).toEqual([3, 1]); // "glue" is near "blue", "grey" is another word
+  });
+
+  it('spreads text words that were not sung between their neighbours', () => {
+    const sung = [
+      { text: 'red', start: 0, end: 480 },
+      { text: 'black', start: 1920, end: 2400 },
+    ];
+    const a = alignLyrics(textOf('red green blue', 'black white'), sung);
+    expect(a.lines.flatMap((l) => l.words)).toEqual([
+      { text: 'red', start: 0, end: 480 },
+      { text: 'green', start: 480, end: 1200 },
+      { text: 'blue', start: 1200, end: 1920 },
+      { text: 'black', start: 1920, end: 2400 },
+      { text: 'white', start: 2400, end: 2880 },
+    ]);
+    expect(a.placed).toBe(3);
+  });
+
+  it('leaves out sung words that are not in the text, and counts them', () => {
+    const a = alignLyrics(textOf('red green', 'blue'), sungOf('red green one two three four five blue'));
+    expect(a.lines.flatMap((l) => l.words.map((w) => w.start))).toEqual([0, 480, 3360]);
+    expect([a.dropped, a.longestDropped]).toEqual([5, 5]);
+  });
+
+  it('keeps the words in time order', () => {
+    const a = alignLyrics(textOf('one red two green three', 'blue four'), sungOf('red green blue'));
+    const all = a.lines.flatMap((l) => l.words);
+    expect(all.every((w, i) => w.end >= w.start && (i === 0 || w.start >= all[i - 1]!.start))).toBe(true);
+  });
+});
+
+describe('bar marks in a lyrics text (ADR-0039)', () => {
+  const text = ['[Verse]', 'red green', '[bar 9]', 'blue black', '', '[bar 12.3]', '[Chorus]', 'white'].join('\n');
+
+  it('are not sections, and belong to the line under them', () => {
+    expect(parseLyricsText(text)).toEqual([
+      { text: 'red green', section: 'Verse', gap: false, words: [] },
+      { text: 'blue black', section: null, gap: false, words: [] },
+      { text: 'white', section: 'Chorus', gap: true, words: [] },
+    ]);
+    expect([...lyricBarMarks(text)]).toEqual([
+      [1, { bar: 9, beat: 1 }],
+      [2, { bar: 12, beat: 3 }],
+    ]);
+  });
+
+  it('place a line the vocal track does not have', () => {
+    const sung = [
+      { text: 'red', start: 0, end: 480 },
+      { text: 'green', start: 480, end: 960 },
+    ];
+    const pins = new Map([
+      [1, 30720],
+      [2, 44160],
+    ]);
+    const a = alignLyrics(parseLyricsText(text), sung, pins);
+    expect(a.lines.map((l) => l.words.map((w) => [w.start, w.end]))).toEqual([
+      [
+        [0, 480],
+        [480, 960],
+      ],
+      [
+        [30720, 31200],
+        [31200, 31680],
+      ],
+      [[44160, 44640]],
+    ]);
+  });
+
+  it('are not used when they are out of order with the sung words', () => {
+    const sung = [
+      { text: 'red', start: 0, end: 480 },
+      { text: 'white', start: 9600, end: 10080 },
+    ];
+    const a = alignLyrics(parseLyricsText(['red', '[bar 9]', 'blue black', 'white'].join('\n')), sung, new Map([[1, 30720]]));
+    expect(a.misplacedMarks).toEqual([1]);
+    const all = a.lines.flatMap((l) => l.words);
+    expect(all.every((w, i) => i === 0 || w.start >= all[i - 1]!.start)).toBe(true);
+  });
+
+  it('win over the sung word the first word of the line was aligned with', () => {
+    const sung = [
+      { text: 'red', start: 0, end: 480 },
+      { text: 'blue', start: 960, end: 1440 },
+      { text: 'black', start: 31200, end: 31680 },
+    ];
+    const a = alignLyrics(parseLyricsText('red\n[bar 9]\nblue black'), sung, new Map([[1, 30720]]));
+    expect(a.lines[1]!.words.map((w) => w.start)).toEqual([30720, 31200]);
+    expect(a.misplacedMarks).toEqual([]);
+    expect([a.same, a.dropped]).toEqual([2, 1]);
   });
 });

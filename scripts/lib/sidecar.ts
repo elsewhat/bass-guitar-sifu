@@ -21,7 +21,7 @@ export interface Sidecar {
   chunks: { name: string; bars: [number, number] }[];
   fingeringOverrides?: FingeringOverride[];
   strings?: { unused?: number[]; place?: Placement[] };
-  lyrics?: { source?: 'score' | 'text' | 'none'; track?: string | number; text?: string };
+  lyrics?: { source?: 'score' | 'text' | 'aligned' | 'none'; track?: string | number; text?: string; nudge?: { bar: number; by: number }[] };
   notes?: string;
 }
 

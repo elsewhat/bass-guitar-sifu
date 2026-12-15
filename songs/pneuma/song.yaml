@@ -149,6 +149,13 @@ fingeringOverrides:
   - { bar: 311, tick: 0, string: 1, fret: 0, finger: 0 }
   - { bar: 313, tick: 0, string: 1, fret: 0, finger: 0 }
   - { bar: 315, tick: 0, string: 1, fret: 0, finger: 0 }
+lyrics:
+  nudge:
+    - { bar: 182, by: -1 }
+    - { bar: 187, by: -1 }
+    - { bar: 193, by: -1 }
+    - { bar: 353, by: -1 }
+    - { bar: 360, by: -1 }
 notes: >-
   Drop D (D A D G). 110–117 BPM (the last bar at 50). Bars 1–35 (the intro) and 317–328 (the break)
   are tacet; bar 36 holds only the pickup into Bass Enter. The tab's "Bass Delay FX" track (752
@@ -174,3 +181,6 @@ notes: >-
   2026-11-06). Music: offset 10 ms, the first-sound estimate; the onset match is weak in the last
   minute (1.87 / 1.47). Lyrics: synced from "Maynard James Keenan | Vocals", 153 syllables from bar
   70; lines from the lyrics text. To check by ear: the two-cycle chunks (12 bars); the Music offset.
+  Lyric nudges (ADR-0039, 2026-12-08): the lyrics text has 5 blanks where the note is sung, so the
+  lines ran up to 8 s late from bar 187. The five nudges were placed with the line times of LRCLIB's
+  synced lyrics: all 46 line starts are now within 0.4 s. Not heard against the recording.

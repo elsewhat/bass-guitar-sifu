@@ -61,6 +61,9 @@ chunks:
   - { name: Outro a repeat, bars: [99, 100] }
   - { name: Outro b, bars: [101, 102] }
 fingeringOverrides: []
+lyrics:
+  nudge:
+    - { bar: 46, by: -1 }
 notes: >-
   Drop D (D A D G). 85–90 BPM in 4/4, with 6/4 and 7/4 bars in the choruses and the interlude. Bars
   1–9 (the intro), 50 and 103 are tacet. Chunks follow the 15 section markers; repeated sections are
@@ -81,3 +84,7 @@ notes: >-
   on 2026-11-06 and replayed to fetch-video. It plays and embeds from Norway (checked 2026-11-06).
   Music: offset 0 ms, no drift (onset match 2.02 / 1.92). Lyrics: synced from "Maynard J. Keenan -
   Vocals", 346 syllables from bar 14; lines cut by timing.
+  Lyric nudge (ADR-0039, 2026-12-08): a blank in bar 45 had taken a sung note; from bar 49 the
+  lines started a note late against the line times of LRCLIB's synced lyrics. The text still has 5
+  syllables too many, so the last words of the song are missing, and the line in bar 85 starts
+  about 1 s late. Not heard against the recording.

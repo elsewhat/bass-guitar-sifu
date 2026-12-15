@@ -102,7 +102,7 @@ chunks:
   - { name: Break, bars: [244, 250] }
   - { name: Finale, bars: [251, 258] }
   - { name: Theme a, bars: [259, 266] }
-  - { name: Ending, bars: [267, 273] }
+  - { name: Ending, bars: [267, 275] }
 fingeringOverrides: []
 strings:
   unused: [2, 3]
@@ -111,9 +111,13 @@ strings:
     - { bars: [45, 49], string: 2 }
     - { bars: [70, 73], string: 2 }
     - { bars: [78, 82], string: 2 }
+    - { bars: [21, 22], string: 1 }
     - { bars: [123, 130], string: 1 }
+    - { bars: [171, 203], string: 0 }
+    - { bars: [210, 235], string: 0 }
+    - { bars: [243, 281], string: 1 }
 notes: >-
-  E♭ standard (E♭ A♭ C♯ F♯), 87 BPM, 4/4, 276 bars (12:41). Tacet: 1–9, 204–210, 274–276. Nearly
+  E♭ standard (E♭ A♭ C♯ F♯), 87 BPM, 4/4, 281 bars (13:00). Tacet: 1–9, 204–210, 276–281. Nearly
   every note is an eighth: eight to the bar on one pitch. The tab is the owner's unpublished
   Songsterr tab (song 7900662, revision 10308546); its track names are those of Songsterr's
   AI-generated tabs, so treat it as one: Songsterr's points for such tabs can sit a quarter or an
@@ -128,12 +132,21 @@ notes: >-
   The E♭ and A♭ strings carry the song; the C♯ string is used only for the verse figure (37–40,
   45–49, 70–73, 78–82), which the tab had on the A♭ string, frets 9–14, in 46–48 and 79–81. Bars
   123–130 are placed on the A♭ string: the solver chose frets 10 and 13 of the E♭ string. No
-  overrides were added. No section markers; names follow the bass.
+  overrides were added. Owner, 2026-12-04: bars 21–22 on the A♭ string; the E♭ string from bar 171
+  to 203 and from 210 to 235; the A♭ string from bar 243 to the end. The low F♯ and E of the tab
+  (243–246, 249–254, 259–262, 268–270) are below the A♭ string: the owner keeps them low, on
+  the E♭ string. No section markers; names follow the bass.
   Theme a: F♯ four bars, B two, E two. Theme b: F♯ four bars, E two, E♭ two. Verse: C♯, C♯, B, E♭,
   then the A♭–F♯–F figure and B♭. C♯ cycle (115–162, 211–226): C♯, A♭, E, F♯, two bars each. Peak
   (165–203, 229–243): F♯ and A♭ against E♭ and E, 8 bars a round. The tab had one whole note in each of
   bars 229–231 (F♯, F♯, A♭); the owner corrected them (2026-12-02) to eight eighths, like the bars
   around them: score.gp differs from the Songsterr file in these three bass bars only, and they
   were not checked against the recording. Break
-  (244–250) holds notes over rests. Lyrics are synced from the file's Vocals track; its text has no
+  (244–250): the tab held notes over rests; the owner (2026-12-04) has eighths in 244–249, as
+  edited in score.gp (F♯ ×3, B ×2, E). Ending: the owner has eighths of B in bars 274–275, where
+  the tab rested, the last note at the end of 275; the tempo slows from bar 273. The recording runs
+  to 13:00, so five bars of rest (277–281) were added to every track of score.gp; they have no
+  anchors and run at the score's tempo, and the anchors of 273–276 were not checked against the
+  slowing. The bars of 244–249 and 274–275 were not checked against the recording. Lyrics are
+  synced from the file's Vocals track; its text has no
   line breaks, so lines are cut by timing, and the words sit in the wrong bars in places.

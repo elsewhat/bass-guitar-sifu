@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { findTacet } from '../../src/core/chunks';
 import { chunkPositions, solveFingering } from '../../src/core/fingering';
-import { parseLyricsText, syncedLyrics } from '../../src/core/lyrics';
+import { alignLyrics, lyricBarMarks, parseLyricsText, syncedLyrics } from '../../src/core/lyrics';
 import type { BeatEvent, CatalogEntry, Chunk, ImportedSong, SongData, SongLyrics, SongStats } from '../../src/core/model';
 import { syncProblems } from '../../src/core/sync';
 import { scoreDurationSeconds } from '../../src/core/timing';
@@ -44,11 +44,26 @@ export function loadLyrics(scoreFile: string, score: Score, sidecar: Sidecar, wa
   const hasText = text.trim() !== '';
   const track = source === 'text' ? null : pickLyricsTrack(score, sidecar.lyrics?.track);
   if (track) {
-    const syllables = lyricSyllables(score, track.index);
+    const syllables = lyricSyllables(score, track.index, sidecar.lyrics?.nudge ?? []);
     if (syllables.length > 0) {
       const { lines, fromText } = syncedLyrics(syllables, gpLyricsTexts(scoreFile)[track.index] || null);
+      if (source === 'aligned' && hasText) {
+        // The words and lines of lyrics.text, timed by the sung words (ADR-0039).
+        const pins = new Map<number, number>();
+        for (const [line, { bar, beat }] of lyricBarMarks(text)) {
+          const masterBar = score.masterBars[bar - 1];
+          if (!masterBar) throw new Error(`lyrics.text: [bar ${bar}] is not a bar of the song`);
+          pins.set(line, masterBar.start + (beat - 1) * 960);
+        }
+        const a = alignLyrics(parseLyricsText(text), lines.flatMap((l) => l.words), pins);
+        if (a.misplacedMarks.length) warnings.push(`Lyrics: the bar mark of ${a.misplacedMarks.length} line(s) of lyrics.text is not between the sung words around it and is not used (line ${a.misplacedMarks.map((l) => l + 1).join(', ')})`);
+        if (a.placed > 0) warnings.push(`Lyrics: ${a.placed} of the ${a.words} words of lyrics.text have no sung word and are placed between their neighbours`);
+        if (a.longestDropped >= 4) warnings.push(`Lyrics: ${a.dropped} sung words are not in lyrics.text, up to ${a.longestDropped} in a row (a part that is sung again must be written again)`);
+        return { synced: true, source: track.name, lines: a.lines };
+      }
+      if (source === 'aligned') warnings.push('Lyrics: lyrics.source is aligned but lyrics.text is empty; the vocal track is used as it is');
       if (!fromText) warnings.push(`Lyrics: the lyrics text of "${track.name}" gives no line breaks; lines are cut at rests, sentence ends and capitals`);
-      if (hasText) warnings.push('Lyrics: lyrics.text is ignored, the score has synced lyrics (set lyrics.source: text to use it)');
+      if (hasText && source !== 'aligned') warnings.push('Lyrics: lyrics.text is ignored, the score has synced lyrics (set lyrics.source: text to use it)');
       return { synced: true, source: track.name, lines };
     }
     if (source === 'score' || sidecar.lyrics?.track !== undefined) warnings.push(`Lyrics: track "${track.name}" has no lyrics`);

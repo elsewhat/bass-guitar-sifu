@@ -136,11 +136,24 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "source": { "enum": ["score", "text", "none"], "description": "score: only the Guitar Pro vocal track; text: only `text`; none: no lyrics." },
-        "text": { "type": "string", "description": "Unsynced lyrics as a YAML block scalar (`text: |`): one line per lyric line, blank lines between stanzas, `[Chorus]` lines as section labels." },
+        "source": { "enum": ["score", "text", "aligned", "none"], "description": "score: only the Guitar Pro vocal track; text: only `text`; aligned: the words and lines of `text` with the timing of the vocal track (ADR-0039); none: no lyrics." },
+        "text": { "type": "string", "description": "Lyrics as a YAML block scalar (`text: |`): one line per lyric line, blank lines between stanzas, `[Chorus]` lines as section labels." },
         "track": {
           "description": "Track name or zero-based index of the vocal track. Default: the track with the most sung syllables.",
           "oneOf": [{ "type": "string" }, { "type": "integer", "minimum": 0 }]
+        },
+        "nudge": {
+          "description": "Corrections for a vocal track whose lyrics text does not fit its notes (ADR-0039): from the first syllable that would land in `bar` (of the score as written) or later, the syllables sit `by` sung notes later, or earlier when `by` is negative.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["bar", "by"],
+            "additionalProperties": false,
+            "properties": {
+              "bar": { "type": "integer", "minimum": 1 },
+              "by": { "type": "integer", "not": { "const": 0 } }
+            }
+          }
         }
       }
     },
